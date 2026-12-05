@@ -1,0 +1,236 @@
+@import 'tailwindcss';
+
+/*
+ * GASHA design tokens (Styling Guide sections 2-4, 7).
+ * Dark mode works by remapping the colour variables, so components never
+ * need `dark:` variants. It follows the OS setting, and
+ * <html data-theme="light|dark"> overrides it.
+ */
+
+@theme {
+  /* Brand palette (guide 2.1) */
+  --color-magenta: #ef3888; /* focus ring, vote fill, active indicator, large text */
+  --color-magenta-strong: #c41e6e; /* links, small labels, borders: passes 4.5:1 on cream */
+  --color-action: #c41e6e; /* primary button fill (white label); same in dark mode */
+  --color-magenta-soft: #fbe3ee;
+  --color-sunrise: #f77448; /* gradient only */
+  --color-coral: #f3625f; /* gradient only */
+  --color-lavender: #b9a6de;
+  --color-lavender-soft: #eee9f7;
+  --color-cream: #fffaf7;
+  --color-peach: #fff1e8;
+  --color-surface: #ffffff;
+  --color-line: #eadfe3;
+  --color-plum: #3a1636;
+  --color-plum-muted: #6b5a66;
+
+  /* Text on the brand gradient. Fixed in both themes because the gradient never changes. */
+  --color-ink: #3a1636;
+
+  /* Semantic colours */
+  --color-success: #2e9e6b;
+  --color-amber: #f2b134;
+  --color-danger: #d93b4a; /* icons and borders only */
+  --color-danger-text: #b3202f; /* error text: danger itself is only 4.3:1 on cream */
+  --color-info: #5b7fe0;
+
+  /* Type families (guide 3.1) */
+  --font-display: 'Fraunces', 'Noto Serif Ethiopic', ui-serif, Georgia, serif;
+  --font-sans: 'Inter', 'Noto Sans Ethiopic', ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale (guide 3.2). Nothing below 14px: text-xs is raised to 14px. */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.5;
+  --text-display: 2.25rem;
+  --text-display--line-height: 1.15;
+  --text-display--font-weight: 500;
+  --text-h1: 1.75rem;
+  --text-h1--line-height: 1.2;
+  --text-h1--font-weight: 600;
+  --text-h2: 1.25rem;
+  --text-h2--line-height: 1.3;
+  --text-h2--font-weight: 600;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: 500;
+  --text-button: 1rem;
+  --text-button--line-height: 1.2;
+  --text-button--font-weight: 600;
+
+  /* Shape (guide 4): one radius per component type */
+  --radius-card: 1rem;
+  --radius-btn: 0.75rem;
+  --radius-sheet: 1.5rem;
+
+  /* Elevation: prefer a 1px line border; shadow-md is for sheets and modals only */
+  --shadow-sm: 0 1px 2px rgb(58 22 54 / 0.06);
+  --shadow-md: 0 8px 24px rgb(58 22 54 / 0.16);
+
+  /* Motion (guide 7) */
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: ease-in;
+}
+
+/* ---- Dark mode (guide 2.4). Remaps the same token names. ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --color-cream: #1e0e1b;
+    --color-surface: #2a1527;
+    --color-plum: #fffaf7;
+    --color-plum-muted: #c9b8c2;
+    --color-line: #3f2a3c;
+    --color-peach: #33192f;
+    --color-lavender-soft: #2f2342;
+    --color-magenta: #f25a9b;
+    --color-magenta-strong: #f25a9b;
+    --color-magenta-soft: #42193a;
+    --color-danger-text: #ff8a95;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-cream: #1e0e1b;
+  --color-surface: #2a1527;
+  --color-plum: #fffaf7;
+  --color-plum-muted: #c9b8c2;
+  --color-line: #3f2a3c;
+  --color-peach: #33192f;
+  --color-lavender-soft: #2f2342;
+  --color-magenta: #f25a9b;
+  --color-magenta-strong: #f25a9b;
+  --color-magenta-soft: #42193a;
+  --color-danger-text: #ff8a95;
+}
+
+/* Brand gradient (guide 2.3): splash, Dimtsachin header, Home score hero only. */
+@utility gradient-hero {
+  background-image: linear-gradient(135deg, #f77448 0%, #f3625f 50%, #ef3888 100%);
+}
+
+/* Safe-area helpers for notched phones. */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@layer base {
+  html {
+    font-size: 100%; /* keep rem so the user's font-size setting applies */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Amharic gets extra line height (guide 3.2). Utilities read these variables. */
+  :root:lang(am) {
+    --text-xs--line-height: 1.6;
+    --text-body--line-height: 1.7;
+    --text-small--line-height: 1.6;
+    --text-label--line-height: 1.5;
+    --text-button--line-height: 1.4;
+    --text-h1--line-height: 1.35;
+    --text-h2--line-height: 1.45;
+    --text-display--line-height: 1.3;
+  }
+
+  body {
+    @apply bg-cream font-sans text-body text-plum antialiased;
+    font-variant-numeric: normal;
+  }
+
+  h1 {
+    @apply font-display text-h1;
+  }
+  h2 {
+    @apply font-display text-h2;
+  }
+
+  /* Numerals (vote counts, scores) */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Visible focus on every interactive element (guide 10) */
+  :focus-visible {
+    outline: 2px solid var(--color-magenta);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-magenta-soft);
+  }
+}
+
+/* Reduced motion, globally (guide 7) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Component motion (guide 7): 200ms enter, ease-out curve, reduced-motion safe via the rule above. */
+@keyframes gasha-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes gasha-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes gasha-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes gasha-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@utility animate-sheet-in {
+  animation: gasha-sheet-in 200ms var(--ease-enter) both;
+}
+@utility animate-dialog-in {
+  animation: gasha-dialog-in 200ms var(--ease-enter) both;
+}
+@utility animate-toast-in {
+  animation: gasha-toast-in 200ms var(--ease-enter) both;
+}
+@utility skeleton-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-peach) 25%,
+    var(--color-surface) 50%,
+    var(--color-peach) 75%
+  );
+  background-size: 200% 100%;
+  animation: gasha-shimmer 1.6s linear infinite;
+}

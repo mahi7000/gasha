@@ -1,0 +1,322 @@
+{
+  "common": {
+    "appName": "GASHA",
+    "continue": "Continue",
+    "next": "Next",
+    "back": "Back",
+    "close": "Close",
+    "skip": "Skip",
+    "cancel": "Cancel",
+    "save": "Save",
+    "done": "Done",
+    "retry": "Try again",
+    "delete": "Delete",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "search": "Search",
+    "loading": "Loading",
+    "optional": "Optional",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "mainNavigation": "Main navigation",
+    "languageSwitcher": "Change language"
+  },
+  "nav": {
+    "home": "Home",
+    "aiCheck": "Check",
+    "report": "Report",
+    "dimtsachin": "Our Voice",
+    "support": "Support",
+    "sos": "Emergency help"
+  },
+  "quickExit": {
+    "label": "Quick exit",
+    "aria": "Leave the app quickly",
+    "hint": "Takes you to a neutral page right away."
+  },
+  "ui": {
+    "counter": "{{current}} / {{max}}",
+    "stepper": {
+      "label": "Step {{current}} of {{total}}"
+    },
+    "progress": {
+      "label": "{{value}}%"
+    },
+    "toast": {
+      "dismiss": "Dismiss message"
+    },
+    "sheet": {
+      "close": "Close"
+    },
+    "input": {
+      "optional": "(optional)"
+    },
+    "skeleton": {
+      "loading": "Loading"
+    },
+    "error": {
+      "title": "Something went wrong",
+      "description": "We could not do that. Please try again."
+    },
+    "offline": {
+      "message": "You are offline. Only saved content is available."
+    },
+    "update": {
+      "message": "A new version is ready.",
+      "action": "Update",
+      "dismiss": "Not now"
+    },
+    "vote": {
+      "label": "Stand with her"
+    },
+    "solidarity": {
+      "notice": "Votes show solidarity and request attention. They do not decide whether an allegation is true."
+    },
+    "severity": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "status": {
+      "verified": "Verified",
+      "stale": "Needs re-verification"
+    }
+  },
+  "screens": {
+    "welcome": "Welcome",
+    "language": "Language",
+    "install": "Install the app",
+    "onboarding": "Get to know GASHA",
+    "login": "Sign in",
+    "otp": "Verify your code",
+    "alias": "Alias",
+    "appLock": "App lock",
+    "home": "Home",
+    "aiCheck": "Check a message",
+    "protection": "Protection",
+    "checkup": "Security checkup",
+    "linkCheck": "Link check",
+    "impersonation": "Fake account guide",
+    "reports": "My reports",
+    "reportNew": "New report",
+    "reportDetail": "Report details",
+    "vault": "Evidence vault",
+    "timeline": "Timeline",
+    "share": "Share report",
+    "routing": "Where to report",
+    "dimtsachin": "Our Voice",
+    "campaign": "Campaign",
+    "petitions": "Petitions",
+    "petition": "Petition",
+    "newCampaign": "New campaign",
+    "myCampaigns": "My campaigns",
+    "support": "Support",
+    "organization": "Organisation",
+    "helpMe": "Help me choose",
+    "learn": "Learn",
+    "learnCategory": "Category",
+    "lesson": "Lesson",
+    "settings": "Settings",
+    "security": "Security",
+    "privacy": "Privacy",
+    "trustedContacts": "Trusted contacts",
+    "data": "My data"
+  },
+  "comingSoon": {
+    "description": "This screen is built in a later phase."
+  },
+  "errors": {
+    "unknown": "Something went wrong. Please try again.",
+    "network": "No connection. Check your internet and try again.",
+    "invalid_identifier": "That does not look right. Please check it.",
+    "otp_invalid": "That code is not correct. Please try again.",
+    "otp_expired": "That code has expired. Please request a new one.",
+    "rate_limited": "Too many tries. Please wait a little and try again.",
+    "unauthenticated": "Please sign in again."
+  },
+  "welcome": {
+    "tagline": "Protect your identity. Make your voice heard. Find the support you deserve.",
+    "start": "Get started"
+  },
+  "language": {
+    "title": "Choose your language",
+    "subtitle": "You can change this later in Settings."
+  },
+  "install": {
+    "title": "Add GASHA to your home screen",
+    "subtitle": "It opens like an app, and notifications only work once it is installed.",
+    "androidAction": "Install",
+    "iosTitle": "On iPhone",
+    "iosStep1": "In Safari, tap the Share button",
+    "iosStep2": "Choose “Add to Home Screen”",
+    "iosStep3": "Tap “Add”",
+    "other": "Look for “Install app” or “Add to Home screen” in your browser menu.",
+    "skip": "Not now"
+  },
+  "onboarding": {
+    "progress": "Slide {{current}} of {{total}}",
+    "start": "Get started",
+    "what": {
+      "title": "What GASHA does",
+      "body": "It helps you check messages, keep evidence, find support, and raise your voice together with other women."
+    },
+    "data": {
+      "title": "What is stored",
+      "body": "We never ask for your real name. Reports and evidence are encrypted on your device. There are no ads and no trackers."
+    },
+    "private": {
+      "title": "Everything is private by default",
+      "body": "Only you can see your report. Sharing or publishing is always your decision."
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in or create an account",
+      "subtitle": "We will send you a code. No password needed.",
+      "phoneTab": "Phone",
+      "emailTab": "Email",
+      "phoneLabel": "Phone number",
+      "phoneHelper": "For example 0912 345 678",
+      "emailLabel": "Email address",
+      "ageConfirm": "I am 18 years old or older",
+      "sendCode": "Send code",
+      "privacyNote": "We never ask for your name. Your number is never shown to anyone."
+    },
+    "errors": {
+      "phoneInvalid": "Enter a valid Ethiopian phone number (for example 0912 345 678)",
+      "emailInvalid": "Enter a valid email address",
+      "ageRequired": "Please confirm your age to continue",
+      "codeInvalid": "Enter the 6-digit code",
+      "aliasTooLong": "An alias can be at most 24 characters",
+      "pinMismatch": "The two PINs do not match"
+    },
+    "otp": {
+      "title": "Enter your code",
+      "subtitle": "We sent a 6-digit code to {{target}}.",
+      "codeLabel": "Verification code",
+      "resendIn": "You can resend in {{seconds}} s",
+      "resend": "Resend code",
+      "useEmail": "Use email instead",
+      "usePhone": "Use phone instead",
+      "verify": "Verify",
+      "demoHint": "Demo code: {{code}}",
+      "resent": "A new code was sent"
+    },
+    "alias": {
+      "title": "Choose an alias",
+      "subtitle": "We do not ask for your name. An alias and picture are optional.",
+      "aliasLabel": "Alias",
+      "aliasHelper": "Pick a name nobody could trace to you",
+      "avatarLegend": "Choose a picture",
+      "save": "Save and continue"
+    },
+    "avatars": {
+      "flower": "Flower",
+      "leaf": "Leaf",
+      "sun": "Sun",
+      "moon": "Moon",
+      "star": "Star",
+      "mountain": "Mountain",
+      "bird": "Bird",
+      "shell": "Shell"
+    },
+    "appLock": {
+      "title": "Lock the app with a PIN",
+      "subtitle": "If someone picks up your phone, they cannot see your reports.",
+      "recommended": "We recommend this",
+      "createTitle": "Create a 6-digit PIN",
+      "confirmTitle": "Enter the PIN again",
+      "skip": "Continue without a PIN",
+      "biometricNote": "Fingerprint or face unlock will be available later in Settings."
+    }
+  },
+  "pin": {
+    "delete": "Delete last digit",
+    "progress": "{{filled}} of {{total}} digits"
+  },
+  "lock": {
+    "title": "The app is locked",
+    "subtitle": "Enter your PIN to open it.",
+    "wrongPin": "That PIN is not correct. {{count}} tries left.",
+    "cooldown": "Too many tries. Try again in {{seconds}} s.",
+    "forgot": "Forgot your PIN?",
+    "signOut": "Sign out and start over",
+    "signOutHint": "This removes data saved on this device."
+  },
+  "home": {
+    "greeting": "Hello",
+    "greetingNamed": "Hello, {{name}}",
+    "score": {
+      "title": "Your safety score",
+      "outOf": "out of 100",
+      "hint": "It grows as you complete safety steps.",
+      "label": "Safety score {{value}} out of 100"
+    },
+    "quick": {
+      "title": "Quick actions",
+      "aiCheck": "Check a message",
+      "report": "Make a report",
+      "sos": "Emergency help"
+    },
+    "next": {
+      "title": "Next recommended step",
+      "action": "Start"
+    },
+    "steps": {
+      "enable2fa": "Make your Facebook account safer with two-step login"
+    },
+    "tip": {
+      "title": "Tip of the day"
+    },
+    "tips": {
+      "links": "Check an unknown link before you tap it.",
+      "privacy": "Review your profile privacy from time to time.",
+      "evidence": "If you get a threat, take a screenshot before you delete it."
+    },
+    "featured": {
+      "title": "From Our Voice",
+      "empty": "Campaigns and petitions will appear here.",
+      "open": "Open Our Voice"
+    },
+    "learn": "Browse lessons"
+  },
+  "sos": {
+    "title": "Emergency help",
+    "description": "If you are in danger, call now. The call goes straight to that service.",
+    "call": "Call {{name}}",
+    "services": {
+      "police": "Police",
+      "ambulance": "Ambulance",
+      "fire": "Fire brigade"
+    },
+    "trusted": {
+      "title": "Call a trusted contact",
+      "hint": "You can add trusted contacts in Settings."
+    },
+    "support": "Find support services"
+  },
+  "neutral": {
+    "pageTitle": "Weather",
+    "city": "Addis Ababa",
+    "condition": "Partly cloudy",
+    "high": "High",
+    "low": "Low",
+    "forecast": "5-day forecast",
+    "days": {
+      "d1": "Mon",
+      "d2": "Tue",
+      "d3": "Wed",
+      "d4": "Thu",
+      "d5": "Fri"
+    }
+  },
+  "topbar": {
+    "back": "Go back",
+    "settings": "Settings"
+  }
+}

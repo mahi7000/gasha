@@ -1,0 +1,7 @@
+node_modules
+dist
+design/gasha_icon.svg
+pnpm-lock.yaml
+apps/web/public
+apps/web/dev-dist
+vite-project
