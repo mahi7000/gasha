@@ -4,6 +4,9 @@
   "version": "0.0.0",
   "description": "GASHA ጋሻ - Amharic-first digital safety and collective advocacy PWA",
   "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "pnpm --filter @gasha/web dev",
     "build": "pnpm --filter @gasha/web build",
