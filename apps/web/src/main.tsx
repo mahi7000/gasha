@@ -5,6 +5,11 @@ import './fonts.css'
 import './index.css'
 import { App } from './App'
 import { MOCKS_ENABLED } from './config/demo'
+import { applyTheme } from './lib/theme'
+import { usePrefsStore } from './store/prefs'
+
+// Apply the saved theme before the first paint so a dark-mode user never sees a light flash.
+applyTheme(usePrefsStore.getState().theme)
 
 /**
  * Phase 1 runs against a mock API (MSW) until the real backend exists.

@@ -82,7 +82,8 @@ export default defineConfig({
       injectManifest: {
         rollupFormat: 'iife',
         globPatterns: ['**/*.{js,css,html,png,webp,woff2}'],
-        globIgnores: ['mockServiceWorker.js'],
+        // Guide screenshots (public/guides) load on demand; precaching them would bloat the offline shell.
+        globIgnores: ['mockServiceWorker.js', 'guides/**'],
       },
     }),
   ],

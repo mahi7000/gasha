@@ -3,6 +3,7 @@ import type { RouteObject } from 'react-router'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { AuthLayout } from '@/components/layout/AuthLayout'
 import { RootLayout } from '@/components/layout/RootLayout'
+import { RouteError } from '@/components/layout/RouteError'
 import { SensitiveLayout } from '@/components/layout/SensitiveLayout'
 import { ComingSoon } from '@/pages/ComingSoon'
 import { PublicOnly, RequireAuth } from '@/routes/guards'
@@ -23,6 +24,16 @@ const page = (
   lazy: async () => ({ Component: (await load()).default }),
 })
 
+/** A built screen: lazy page plus the same title and flags a placeholder would have. */
+function screen(
+  path: string,
+  titleKey: ScreenKey,
+  load: () => Promise<{ default: React.ComponentType }>,
+  flags: Omit<RouteHandle, 'titleKey'> = {},
+): RouteObject {
+  return { path, handle: { titleKey, ...flags } satisfies RouteHandle, ...page(load) }
+}
+
 /** Private screens: Quick Exit chip, Escape-twice and shake triggers. */
 const sensitive = (...routes: RouteObject[]): RouteObject => ({
   element: <SensitiveLayout />,
@@ -38,6 +49,7 @@ export const router = createBrowserRouter([
   },
   {
     element: <RootLayout />,
+    errorElement: <RouteError />,
     children: [
       {
         element: <PublicOnly />,
@@ -78,39 +90,126 @@ export const router = createBrowserRouter([
                 ...page(() => import('@/pages/home/Home')),
               },
               sensitive(
-                soon('ai-check', 'aiCheck', { sensitive: true }),
-                soon('protection/link-check', 'linkCheck', { sensitive: true, back: true }),
-                soon('reports', 'reports', { sensitive: true }),
-                soon('reports/new', 'reportNew', { sensitive: true, back: true }),
-                soon('reports/:id', 'reportDetail', { sensitive: true, back: true }),
-                soon('vault', 'vault', { sensitive: true, back: true }),
-                soon('timeline', 'timeline', { sensitive: true, back: true }),
-                soon('share', 'share', { sensitive: true, back: true }),
-                soon('routing', 'routing', { sensitive: true, back: true }),
-                soon('settings/trusted-contacts', 'trustedContacts', {
+                screen('ai-check', 'aiCheck', () => import('@/pages/aiCheck/AiCheck'), {
+                  sensitive: true,
+                }),
+                screen(
+                  'protection/link-check',
+                  'linkCheck',
+                  () => import('@/pages/protection/LinkCheck'),
+                  {
+                    sensitive: true,
+                    back: true,
+                  },
+                ),
+                screen(
+                  'protection/password',
+                  'passwordHelper',
+                  () => import('@/pages/protection/PasswordHelper'),
+                  { sensitive: true, back: true },
+                ),
+                screen('reports', 'reports', () => import('@/pages/reports/Reports'), {
+                  sensitive: true,
+                }),
+                screen('reports/new', 'reportNew', () => import('@/pages/reports/NewReport'), {
                   sensitive: true,
                   back: true,
                 }),
-                soon('settings/data', 'data', { sensitive: true, back: true }),
+                screen(
+                  'reports/:id',
+                  'reportDetail',
+                  () => import('@/pages/reports/ReportDetail'),
+                  { sensitive: true, back: true },
+                ),
+                screen(
+                  'reports/:id/export',
+                  'reportExport',
+                  () => import('@/pages/reports/ReportExport'),
+                  {
+                    sensitive: true,
+                    back: true,
+                  },
+                ),
+                screen('vault', 'vault', () => import('@/pages/vault/Vault'), {
+                  sensitive: true,
+                  back: true,
+                }),
+                // The timeline lives inside each report now; the old address leads to the list.
+                { path: 'timeline', element: <Navigate to="/reports" replace /> },
+                { path: 'share', element: <Navigate to="/reports" replace /> },
+                screen('routing', 'routing', () => import('@/pages/reports/Routing'), {
+                  back: true,
+                }),
+                screen(
+                  'settings/trusted-contacts',
+                  'trustedContacts',
+                  () => import('@/pages/settings/TrustedContacts'),
+                  {
+                    sensitive: true,
+                    back: true,
+                  },
+                ),
+                screen('settings/data', 'data', () => import('@/pages/settings/MyData'), {
+                  sensitive: true,
+                  back: true,
+                }),
               ),
-              soon('protection', 'protection'),
-              soon('protection/checkup', 'checkup', { back: true }),
-              soon('protection/impersonation', 'impersonation', { back: true }),
+              screen('protection', 'protection', () => import('@/pages/protection/ProtectionHub')),
+              screen('protection/checkup', 'checkup', () => import('@/pages/protection/Checkup'), {
+                back: true,
+              }),
+              screen(
+                'protection/impersonation',
+                'impersonation',
+                () => import('@/pages/protection/Impersonation'),
+                { back: true },
+              ),
               soon('dimtsachin', 'dimtsachin'),
               soon('dimtsachin/petitions', 'petitions', { back: true }),
               soon('dimtsachin/petitions/:id', 'petition', { back: true }),
               soon('dimtsachin/campaigns/new', 'newCampaign', { back: true }),
               soon('dimtsachin/mine', 'myCampaigns', { back: true }),
               soon('dimtsachin/:id', 'campaign', { back: true }),
-              soon('support', 'support'),
-              soon('support/help-me-choose', 'helpMe', { back: true }),
-              soon('support/:id', 'organization', { back: true }),
-              soon('learn', 'learn'),
-              soon('learn/:category', 'learnCategory', { back: true }),
-              soon('learn/:category/:lesson', 'lesson', { back: true }),
-              soon('settings', 'settings'),
-              soon('settings/security', 'security', { back: true }),
-              soon('settings/privacy', 'privacy', { back: true }),
+              screen('support', 'support', () => import('@/pages/support/Support')),
+              screen(
+                'support/help-me-choose',
+                'helpMe',
+                () => import('@/pages/support/HelpMeChoose'),
+                { back: true },
+              ),
+              screen(
+                'support/:id',
+                'organization',
+                () => import('@/pages/support/OrganisationDetail'),
+                { back: true },
+              ),
+              screen('learn', 'learn', () => import('@/pages/learn/Learn')),
+              screen(
+                'learn/:category',
+                'learnCategory',
+                () => import('@/pages/learn/LearnCategory'),
+                { back: true },
+              ),
+              screen('learn/:category/:lesson', 'lesson', () => import('@/pages/learn/Lesson'), {
+                back: true,
+              }),
+              {
+                path: 'settings',
+                handle: { titleKey: 'settings' } satisfies RouteHandle,
+                ...page(() => import('@/pages/settings/Settings')),
+              },
+              screen(
+                'settings/security',
+                'security',
+                () => import('@/pages/settings/SecuritySettings'),
+                { back: true },
+              ),
+              screen(
+                'settings/privacy',
+                'privacy',
+                () => import('@/pages/settings/PrivacySettings'),
+                { back: true },
+              ),
             ],
           },
         ],

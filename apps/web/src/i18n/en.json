@@ -60,7 +60,8 @@
     },
     "error": {
       "title": "Something went wrong",
-      "description": "We could not do that. Please try again."
+      "description": "We could not do that. Please try again.",
+      "loadFailed": "We could not open this page. Check your connection and try again."
     },
     "offline": {
       "message": "You are offline. Only saved content is available."
@@ -125,7 +126,9 @@
     "security": "Security",
     "privacy": "Privacy",
     "trustedContacts": "Trusted contacts",
-    "data": "My data"
+    "data": "My data",
+    "passwordHelper": "Password helper",
+    "reportExport": "Report summary"
   },
   "comingSoon": {
     "description": "This screen is built in a later phase."
@@ -137,7 +140,15 @@
     "otp_invalid": "That code is not correct. Please try again.",
     "otp_expired": "That code has expired. Please request a new one.",
     "rate_limited": "Too many tries. Please wait a little and try again.",
-    "unauthenticated": "Please sign in again."
+    "unauthenticated": "Please sign in again.",
+    "copyFailed": "Could not copy. Select the text and copy it yourself.",
+    "invalid_url": "That does not look like a link. Please check it.",
+    "not_found": "Not found.",
+    "invalid_input": "That does not look right. Please check it.",
+    "hash_mismatch": "The file changed while it was being sent. Please try again.",
+    "link_expired": "This link has expired. Please open the file again.",
+    "link_invalid": "This link is not valid.",
+    "unsupported_type": "This kind of file is not supported."
   },
   "welcome": {
     "tagline": "Protect your identity. Make your voice heard. Find the support you deserve.",
@@ -261,14 +272,12 @@
       "title": "Quick actions",
       "aiCheck": "Check a message",
       "report": "Make a report",
-      "sos": "Emergency help"
+      "sos": "Emergency help",
+      "protection": "Protect accounts"
     },
     "next": {
       "title": "Next recommended step",
       "action": "Start"
-    },
-    "steps": {
-      "enable2fa": "Make your Facebook account safer with two-step login"
     },
     "tip": {
       "title": "Tip of the day"
@@ -296,7 +305,11 @@
     },
     "trusted": {
       "title": "Call a trusted contact",
-      "hint": "You can add trusted contacts in Settings."
+      "hint": "You can add trusted contacts in Settings.",
+      "call": "Call",
+      "message": "Send a message to {{name}}",
+      "text": "I need help. Please call me or come as soon as you can.",
+      "add": "Add one"
     },
     "support": "Find support services"
   },
@@ -318,5 +331,915 @@
   "topbar": {
     "back": "Go back",
     "settings": "Settings"
+  },
+  "settings": {
+    "language": {
+      "title": "Language"
+    },
+    "appearance": {
+      "title": "Appearance",
+      "system": "Match my device",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "rows": {
+      "security": "App lock and idle time",
+      "privacy": "What GASHA stores and how",
+      "trustedContacts": "People to reach in an emergency",
+      "data": "Export or delete your data"
+    },
+    "signOut": {
+      "row": "Sign out",
+      "title": "Sign out of the app?",
+      "description": "Data saved on this phone, including your PIN, will be removed.",
+      "confirm": "Sign out"
+    },
+    "tips": {
+      "title": "Tip on Home",
+      "daily": "Every day",
+      "weekly": "Every week",
+      "off": "Hide it"
+    },
+    "soon": {
+      "badge": "Soon",
+      "notifications": {
+        "title": "Notifications",
+        "hint": "Comes in a later phase"
+      },
+      "discreet": {
+        "title": "Discreet mode",
+        "hint": "Comes in a later phase"
+      }
+    }
+  },
+  "protection": {
+    "tools": {
+      "checkup": "Make each of your accounts safer, step by step.",
+      "linkCheck": "See whether a link you received looks risky.",
+      "impersonation": "What to do if someone pretends to be you online.",
+      "password": "Test how strong a password is. It never leaves your phone."
+    },
+    "progress": "{{done}} of {{total}} done",
+    "checkup": {
+      "intro": "Do one step at a time. Each step makes your account harder to break into.",
+      "platforms": "Choose an app",
+      "stepsTitle": "Steps",
+      "menuNote": "Menus can look different on your phone, or after the app updates.",
+      "markDone": "I have done this",
+      "statusDone": "Done",
+      "allDone": "All steps for {{platform}} are done.",
+      "imageAlt": "Screenshot for step {{step}}"
+    },
+    "topics": {
+      "twoFactor": {
+        "title": "Two-step login",
+        "why": "Even if someone learns your password, they also need a second code to get into your account.",
+        "action": "Turn on two-step login on {{platform}}"
+      },
+      "password": {
+        "title": "Strong, unique password",
+        "why": "Use one password for one account only. Make it long and hard to guess.",
+        "action": "Strengthen your password on {{platform}}"
+      },
+      "recovery": {
+        "title": "Recovery email and phone",
+        "why": "They help you get your account back if it is taken over. Make sure only you control them.",
+        "action": "Check your recovery details on {{platform}}"
+      },
+      "privacy": {
+        "title": "Profile privacy",
+        "why": "You decide who can see your photos and information.",
+        "action": "Check your profile privacy on {{platform}}"
+      },
+      "loginAlerts": {
+        "title": "Login alerts",
+        "why": "You find out at once when someone tries to get into your account.",
+        "action": "Turn on login alerts on {{platform}}"
+      },
+      "devices": {
+        "title": "Devices you are logged in on",
+        "why": "If you find a device you do not know, log it out of your account.",
+        "action": "Review the devices logged in on {{platform}}"
+      },
+      "messaging": {
+        "title": "Who can message or tag you",
+        "why": "Fewer messages and tags from people you do not know.",
+        "action": "Limit who can message you on {{platform}}"
+      },
+      "phoneNumber": {
+        "title": "Hide your phone number",
+        "why": "Stops others from seeing your number or finding you with it.",
+        "action": "Hide your phone number on {{platform}}"
+      }
+    },
+    "link": {
+      "intro": "Paste a link you received. We check how it looks. We never open it for you.",
+      "label": "Link",
+      "helper": "For example example.com/offer",
+      "check": "Check link",
+      "host": "Website: {{host}}",
+      "reasonsTitle": "Why we think so",
+      "report": "Make a report",
+      "demoNote": "This is a demo check. It only looks at the shape of the address.",
+      "verdict": {
+        "safe": {
+          "title": "No warning signs found",
+          "summary": "This does not prove the link is safe. If you were not expecting it, do not open it."
+        },
+        "suspicious": {
+          "title": "This link looks suspicious",
+          "summary": "Do not enter passwords or codes. If you know the sender, ask them another way whether they sent it."
+        },
+        "dangerous": {
+          "title": "This link looks dangerous",
+          "summary": "Do not open it. Do not share it. Delete the message."
+        }
+      },
+      "reasons": {
+        "lookalike": "The address imitates a known app or company, but it is not the real address.",
+        "shortener": "It is a shortened link, so we cannot see where it leads.",
+        "suspicious_tld": "The ending of the address is one scammers use often.",
+        "ip_host": "The address is made of numbers instead of a name.",
+        "no_https": "The connection is not encrypted (http).",
+        "at_sign": "The address contains “@”, which can hide the real destination.",
+        "many_subdomains": "The address has many parts, which can hide the real website.",
+        "punycode": "The address uses special letters that look like normal ones.",
+        "risky_words": "The address has words scammers like, such as “login”, “verify” or “prize”."
+      }
+    },
+    "impersonation": {
+      "intro": "If someone opens a fake account with your name or photos, follow these steps.",
+      "platforms": "Choose an app",
+      "stepsTitle": "To report it",
+      "textTitle": "Text to send with your report",
+      "accountLabel": "Link or name of the fake account",
+      "accountHelper": "It is only added to the text below. It is not sent anywhere.",
+      "textLanguage": "Language of the text",
+      "copy": "Copy text",
+      "next": "After you report, keep your screenshots and the report reference. You can also make a GASHA report."
+    },
+    "password": {
+      "intro": "Type a password to see how strong it is. It stays on this screen. It is never sent or saved.",
+      "label": "Password to test",
+      "show": "Show",
+      "hide": "Hide",
+      "strength": "Strength: {{level}}",
+      "levels": {
+        "weak": "Weak",
+        "fair": "Fair",
+        "good": "Good",
+        "strong": "Strong"
+      },
+      "advice": {
+        "weak": "Easy to guess. Make it longer.",
+        "fair": "Better. Add more words.",
+        "good": "Good. The longer it is, the stronger it gets.",
+        "strong": "Strong."
+      },
+      "common": "This is a very common password.",
+      "tipsTitle": "How to make a strong password",
+      "tips": {
+        "phrase": "Use three or more unrelated words, not one word with a number.",
+        "unique": "Use a different password for each account.",
+        "personal": "Do not use your name, phone number or birthday.",
+        "twoFactor": "Turn on two-step login wherever you can."
+      },
+      "examplesTitle": "Examples of the idea (do not use these)",
+      "examples": {
+        "one": "river lamp orange seven",
+        "two": "hot coffee, quiet road, red door"
+      }
+    }
+  },
+  "aiCheck": {
+    "intro": "Paste a message you received, or add a screenshot. We will tell you what kind it is and what you can do.",
+    "textLabel": "The message",
+    "textHelper": "Paste the text here. Up to 5,000 characters.",
+    "screenshot": "Choose a screenshot",
+    "camera": "Take a photo",
+    "analyse": "Check the message",
+    "analysing": "We are reading the message. Please wait a moment.",
+    "slow": "This is taking longer than usual. We are still working on it.",
+    "notStored": "Nothing you check here is saved unless you choose “Save to new report”.",
+    "disclaimer": "This result is help only. It can be wrong, and it is not a legal conclusion.",
+    "ocr": {
+      "review": "This is the text we read from your screenshot. Check it and correct it before you analyse.",
+      "demo": "This is a demo: reading real screenshots is not connected yet.",
+      "reading": "Reading the screenshot…"
+    },
+    "consent": {
+      "title": "Before you start",
+      "sent": "Your text is sent to an AI service to be analysed, and to a third-party model if one is used.",
+      "masked": "Names and phone numbers are masked where possible.",
+      "notStored": "Your text is not stored unless you save it.",
+      "decline": "Not now",
+      "agree": "I agree, continue"
+    },
+    "prompt": {
+      "title": "This message may be dangerous",
+      "body": "Look after your safety first. If you need urgent help, call now or contact someone who can help. Then you can see the result.",
+      "sos": "Emergency help",
+      "support": "Find support services",
+      "report": "Make a report",
+      "continue": "Continue to the result"
+    },
+    "critical": {
+      "summary": "This message is very dangerous. If you feel in danger, get help now."
+    },
+    "result": {
+      "title": "Result",
+      "noAbuse": "No abuse detected",
+      "confidence": "Confidence: {{value}}%",
+      "confidenceLabel": "Confidence of the result",
+      "message": "The message we checked",
+      "noticed": "What we noticed",
+      "nextSteps": "Next steps",
+      "go": "Open",
+      "saveReport": "Save to new report",
+      "another": "Check another message"
+    },
+    "categories": {
+      "harassment": {
+        "name": "Harassment or insults",
+        "explain": "The message seems written to humiliate or put you down. No one should speak to you this way."
+      },
+      "threat": {
+        "name": "Threat",
+        "explain": "The message seems to threaten you with harm. Take it seriously."
+      },
+      "blackmail": {
+        "name": "Blackmail or demand for money",
+        "explain": "The message seems to ask for money or something else by threatening to leak photos or information. This is a crime, and the fault is the sender’s."
+      },
+      "hate": {
+        "name": "Hate or misogyny",
+        "explain": "The message seems written to belittle women or to silence them."
+      },
+      "impersonation": {
+        "name": "Impersonation",
+        "explain": "The message seems to come from someone pretending to be another person, or claims to be a new account."
+      },
+      "scam": {
+        "name": "Scam or phishing",
+        "explain": "The message seems designed to get your money, a code or your password."
+      },
+      "ncii": {
+        "name": "Threat to share private images",
+        "explain": "The message seems to threaten to share private or embarrassing images. The fault is the sender’s, not yours."
+      },
+      "stalking": {
+        "name": "Stalking or unwanted contact",
+        "explain": "The message seems to keep contacting you after you said no, or to track you."
+      },
+      "none": {
+        "name": "No abuse detected",
+        "explain": "We did not find clear signs of abuse in this message. We can be wrong. If you still feel uncomfortable, keep the message and talk to someone."
+      }
+    },
+    "reasons": {
+      "money_demand": "a demand for money",
+      "leak_threat": "a threat to share or leak",
+      "intimate_content": "a mention of private images",
+      "violence_threat": "a threat of harm",
+      "insult": "an insult",
+      "hate_speech": "language that puts women down",
+      "suspicious_link": "a suspicious link",
+      "code_request": "a request for a code or password",
+      "prize_offer": "a prize or job offer",
+      "fake_account": "a claim of being a new account",
+      "persistent_contact": "repeated demands to answer",
+      "watching": "a claim of watching you"
+    },
+    "steps": {
+      "do_not_pay": "Do not pay and do not do what they ask. Paying does not stop the threats.",
+      "preserve_evidence": "Do not delete the message. Take a screenshot and keep the date and the sender’s account.",
+      "contact_support": "Talk to someone who can help (legal aid, counselling).",
+      "contact_police": "You can report it to the police or the cyber-crime unit.",
+      "sos": "If you are in danger, call an emergency service now.",
+      "block_mute": "Block the sender or mute them.",
+      "report_platform": "Report the message to the app (Facebook, Telegram and so on).",
+      "impersonation_guide": "See how to report a fake account.",
+      "tell_contacts": "Tell your friends and people who know you.",
+      "do_not_click": "Do not open the link, and do not send any code or password.",
+      "link_checker": "Try the link in the link checker.",
+      "secure_accounts": "Make your accounts safer with the security checkup.",
+      "document_pattern": "Write down the date and time each time it happens, and build a timeline in a report.",
+      "dimtsachin": "Think about raising your voice together on Our Voice.",
+      "recheck": "If you are still worried, check another message or talk to someone.",
+      "read_lessons": "Read lessons about digital safety."
+    },
+    "traces": {
+      "body": "If someone else could see your phone, clear this result, and sign out of the app if you need to.",
+      "clear": "Clear this result"
+    },
+    "feedback": {
+      "question": "Was this result helpful?",
+      "yes": "Yes, it helped",
+      "no": "No, it did not",
+      "thanks": "Thank you. Your message was not saved."
+    }
+  },
+  "reports": {
+    "saved": "Saved",
+    "saving": "Saving…",
+    "saveFailed": "Could not save",
+    "queue": {
+      "sent": "{{count}} report sent",
+      "saved": "Your report is saved on your phone. It will be sent when you are back online."
+    },
+    "fromAi": "This report was started from an AI Check result. The message text is already filled in.",
+    "new": "New report",
+    "empty": {
+      "title": "No reports yet",
+      "body": "If something happens, record it step by step. Only you can see your report."
+    },
+    "drafts": {
+      "title": "Unfinished drafts",
+      "untitled": "Untitled draft",
+      "step": "Step {{current}} of {{total}}",
+      "queued": "Waiting to send",
+      "delete": "Delete draft",
+      "deleteTitle": "Delete this draft?",
+      "deleteBody": "The draft will be removed from this phone. This cannot be undone."
+    },
+    "sent": {
+      "title": "Sent reports"
+    },
+    "status": {
+      "draft": "Draft",
+      "documented": "Documented",
+      "reported_platform": "Reported to platform",
+      "reported_authority": "Reported to authority",
+      "support_received": "Support received",
+      "closed": "Closed"
+    },
+    "incidentTypes": {
+      "harassment": "Harassment or insults",
+      "threat": "Threat",
+      "blackmail": "Blackmail or demand for money",
+      "hate": "Hate",
+      "impersonation": "Impersonation",
+      "scam": "Scam",
+      "ncii": "Threat to share private images",
+      "stalking": "Stalking",
+      "other": "Something else"
+    },
+    "channels": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "sms": "Text message (SMS)",
+      "call": "Phone call",
+      "email": "Email",
+      "other": "Somewhere else"
+    },
+    "involved": {
+      "known": {
+        "label": "Someone I know",
+        "hint": "You know their name"
+      },
+      "unknown": {
+        "label": "Someone I do not know",
+        "hint": "You do not know who it is"
+      },
+      "handle": {
+        "label": "An account name",
+        "hint": "You only know the account name or number"
+      }
+    },
+    "impact": {
+      "fear": "Fear or feeling unsafe",
+      "emotional": "Emotional harm",
+      "sleep": "Trouble sleeping",
+      "work": "Effect on work or study",
+      "money": "Money loss",
+      "family": "Effect on family or relationships"
+    },
+    "outcome": {
+      "remove": "Have the content removed",
+      "stop": "Make the contact stop",
+      "legal": "Legal action",
+      "support": "Support and counselling",
+      "document": "Just keep a record"
+    },
+    "when": {
+      "exact": "An exact date",
+      "period": "A period of time"
+    },
+    "fields": {
+      "incidentType": "What kind of incident is it?",
+      "channel": "Where did it happen?",
+      "when": "When did it happen?",
+      "date": "Date",
+      "dateFrom": "From",
+      "dateTo": "To",
+      "time": "Time",
+      "involved": "Who is involved?",
+      "handle": "Account name or link",
+      "person": "Name of the person",
+      "involvedHelper": "Write only what you know.",
+      "description": "Describe what happened",
+      "descriptionHelper": "Use your own words. You do not need to remember every detail.",
+      "impact": "How has this affected you?",
+      "impactHelper": "Choose what fits. It is fine to choose none.",
+      "impactNote": "Anything else you want to add",
+      "outcome": "What would you like to happen?",
+      "outcomeHelper": "You can choose more than one.",
+      "outcomeNote": "Anything else you want to add"
+    },
+    "errors": {
+      "incidentType": "Please choose the kind of incident",
+      "channel": "Please choose where it happened",
+      "date": "Please enter a date",
+      "dateFuture": "The date cannot be in the future",
+      "dateTo": "Please enter an end date",
+      "dateOrder": "The end date must be after the start date",
+      "involved": "Please choose one",
+      "involvedDetail": "Please write the name or account name",
+      "tooLong": "That text is too long",
+      "descriptionShort": "Please write at least 10 characters"
+    },
+    "steps": {
+      "incident": {
+        "title": "What and when",
+        "hint": "Basic facts about what happened."
+      },
+      "involved": {
+        "title": "Who is involved",
+        "hint": "Only what you know about the person."
+      },
+      "happened": {
+        "title": "What happened",
+        "hint": "Write it in your own words. You can add a voice note or a timeline."
+      },
+      "impact": {
+        "title": "How it affected you",
+        "hint": "This is optional. Share only what feels comfortable."
+      },
+      "outcome": {
+        "title": "What you want",
+        "hint": "Tell us what you would like to happen."
+      },
+      "review": {
+        "title": "Review and send",
+        "hint": "Read it through. You can change any part."
+      }
+    },
+    "review": {
+      "edit": "Edit",
+      "none": "—",
+      "private": "Only you can see this report. Sharing it is always your decision.",
+      "missing": "Some things are missing before you can send it.",
+      "fix": "Go there",
+      "extras": "Extras",
+      "timelineCount": "{{count}} timeline entries",
+      "voice": "A voice note is attached",
+      "submit": "Send the report",
+      "goReview": "Review",
+      "saveChanges": "Save changes"
+    },
+    "success": {
+      "title": "Your report is recorded",
+      "body": "Your report is saved privately.",
+      "reference": "Reference code",
+      "keep": "Keep this code. You will need it when you look for your report later.",
+      "done": "Go to my reports",
+      "updatedTitle": "Your report is updated",
+      "addEvidence": "Add evidence"
+    },
+    "timeline": {
+      "title": "Timeline",
+      "helper": "Record what happened in date order.",
+      "edit": "Edit entry",
+      "delete": "Delete entry",
+      "dateLabel": "Date",
+      "noteLabel": "What happened",
+      "add": "Add",
+      "errors": {
+        "date": "Please choose a date",
+        "note": "Please write a note"
+      }
+    },
+    "voice": {
+      "title": "Voice note",
+      "helper": "If speaking is easier than writing, record it. It is kept privately on your phone.",
+      "unsupported": "This browser cannot record audio.",
+      "record": "Record",
+      "stop": "Stop",
+      "recording": "Recording {{time}}",
+      "delete": "Delete recording",
+      "denied": "Microphone access was not allowed. Allow it in your browser settings."
+    },
+    "detail": {
+      "created": "Created {{date}}",
+      "status": "Status of this report",
+      "statusHint": "Only you can see this.",
+      "content": "What the report says",
+      "evidence": "Evidence ({{count}})",
+      "openVault": "Open in the vault",
+      "where": "Where you can report",
+      "share": "Share with an organisation",
+      "exportTitle": "Export a summary",
+      "export": "PDF summary",
+      "anonymous": "Anonymous summary",
+      "anonymousHint": "When on, an exported summary leaves out your name and alias.",
+      "delete": {
+        "action": "Delete report",
+        "title": "Delete this report?",
+        "body": "The report and all its evidence will be deleted.",
+        "permanent": "This is permanent and cannot be undone. Are you sure?",
+        "confirm": "Delete for good",
+        "done": "The report was deleted"
+      }
+    },
+    "export": {
+      "intro": "This page is a summary you can give to the police, a legal adviser or an app. Press “Print” and choose “Save as PDF”.",
+      "language": "Language of the summary",
+      "print": "Print / Save as PDF",
+      "brand": "GASHA",
+      "title": "Incident summary",
+      "reportedBy": "Reported by",
+      "anonymous": "Anonymous",
+      "noAlias": "No alias",
+      "generated": "Prepared",
+      "evidence": "Evidence",
+      "noEvidence": "No evidence attached.",
+      "next": "Next steps",
+      "footer": "This summary is based on information given by the user herself. It is not a legal conclusion."
+    }
+  },
+  "gate": {
+    "noPin": {
+      "title": "Set a PIN first",
+      "body": "This area holds private evidence, so it asks for your PIN before it opens. Please set up the app lock.",
+      "action": "Set a PIN"
+    }
+  },
+  "evidence": {
+    "uploader": {
+      "hint": "Photos, screenshots, screen recordings, audio, PDF and text. Up to {{file}} per file and {{report}} per report.",
+      "add": "Add files"
+    },
+    "status": {
+      "done": "Sent",
+      "retry": "Try again",
+      "uploading": "Sending"
+    },
+    "kinds": {
+      "image": "Image",
+      "video": "Video",
+      "audio": "Audio",
+      "pdf": "PDF",
+      "text": "Text"
+    },
+    "errors": {
+      "type": "“{{name}}” is not supported. Choose an image, video, audio, PDF or text file.",
+      "tooLarge": "“{{name}}” is larger than {{max}}.",
+      "tooMany": "A report can hold up to {{max}} files.",
+      "reportFull": "This report cannot hold more than {{max}}."
+    },
+    "viewer": {
+      "pdf": "Download the PDF to view it.",
+      "type": "Type",
+      "size": "Size",
+      "uploaded": "Sent",
+      "original": "File created",
+      "hash": "SHA-256 fingerprint",
+      "hashNote": "The fingerprint helps show the file has not changed since it was sent.",
+      "copyHash": "Copy fingerprint",
+      "download": "Download"
+    },
+    "delete": {
+      "title": "Delete this file?",
+      "body": "The file will be removed from your report.",
+      "permanent": "This is permanent and cannot be undone. The file is deleted for good. Are you sure?",
+      "confirm": "Delete for good"
+    },
+    "vault": {
+      "empty": {
+        "title": "No evidence yet",
+        "body": "You can add files from inside a report. They appear here, grouped by report.",
+        "action": "Go to my reports"
+      },
+      "showAll": "Show all"
+    },
+    "gate": {
+      "title": "Evidence vault",
+      "body": "Enter your PIN to open the vault."
+    }
+  },
+  "share": {
+    "intro": "You can share a report only with the organisations you choose. Each share records your agreement, and you can take it back at any time.",
+    "since": "Shared since {{date}}",
+    "revoke": "Stop sharing",
+    "share": "Share",
+    "consent": {
+      "title": "Share with {{name}}",
+      "body": "The organisation will be able to see this report and its attached evidence. You can stop sharing at any time.",
+      "agree": "I agree to share my report with {{name}}",
+      "confirm": "Share"
+    }
+  },
+  "routing": {
+    "intro": "Choose the kind of problem and we will show where and how you can report it.",
+    "find": "Find services",
+    "channels": {
+      "platform": {
+        "title": "The app (Facebook, Telegram and so on)",
+        "steps": {
+          "one": "Report the content or the account with the app’s own report tool.",
+          "two": "Take screenshots first; the content may disappear after you report.",
+          "three": "Keep the app’s reply."
+        }
+      },
+      "police_cyber": {
+        "title": "Police / cyber-crime unit",
+        "steps": {
+          "one": "Take your GASHA report summary and your evidence with you.",
+          "two": "Explain what happened in order.",
+          "three": "Ask for a report reference number and keep it."
+        }
+      },
+      "legal_aid": {
+        "title": "Legal aid",
+        "steps": {
+          "one": "Contact a service that gives free legal help.",
+          "two": "Show them your report summary.",
+          "three": "Ask about your options and the next step."
+        }
+      },
+      "psychosocial": {
+        "title": "Counselling and emotional support",
+        "steps": {
+          "one": "Contact a counselling service or a helpline.",
+          "two": "Share what you feel like sharing; you do not have to explain everything.",
+          "three": "Take a person you trust with you if you want."
+        }
+      },
+      "regulator": {
+        "title": "A regulator",
+        "steps": {
+          "one": "If it is hate speech or harmful content, tell the regulator that covers it.",
+          "two": "Attach your evidence and summary.",
+          "three": "Keep the reference they give you."
+        }
+      }
+    }
+  },
+  "support": {
+    "stale": "Needs re-verification",
+    "verified": "Verified: {{date}}",
+    "demo": "Demo entry",
+    "directory": "Support directory",
+    "footer": "Entries are verified by administrators. An entry older than six months is flagged for re-verification.",
+    "emergency": {
+      "title": "Emergency numbers",
+      "unverified": "These numbers still need to be confirmed with a partner organisation."
+    },
+    "helpMe": {
+      "teaser": "Answer a few short questions and we will point you to services that fit.",
+      "intro": "Four short questions. You can change any answer later.",
+      "q1": "What is happening?",
+      "q2": "Are you in danger right now?",
+      "q3": "What do you need most right now?",
+      "q4": "Where are you?",
+      "dangerHint": "We will show emergency numbers first.",
+      "submit": "Show what fits",
+      "urgent": "If you are in danger right now, call the emergency numbers first.",
+      "resultTitle": "Services that fit you",
+      "needs": "Recommended kinds of help: {{list}}",
+      "again": "Start again"
+    },
+    "search": {
+      "label": "Search",
+      "helper": "Type a service name in Amharic or English."
+    },
+    "filters": {
+      "need": "Kind of help",
+      "city": "City",
+      "language": "Language",
+      "anyCity": "Any city",
+      "anyLanguage": "Any language"
+    },
+    "needs": {
+      "legal": "Legal aid",
+      "counselling": "Counselling",
+      "shelter": "Shelter",
+      "police": "Police",
+      "hotline": "Helpline",
+      "digital": "Digital safety",
+      "medical": "Medical care"
+    },
+    "cities": {
+      "addis_ababa": "Addis Ababa",
+      "adama": "Adama",
+      "hawassa": "Hawassa",
+      "bahir_dar": "Bahir Dar",
+      "mekelle": "Mekelle",
+      "dire_dawa": "Dire Dawa"
+    },
+    "cost": {
+      "free": "Free",
+      "paid": "Paid",
+      "sliding": "Based on income"
+    },
+    "languages": {
+      "am": "አማርኛ",
+      "en": "English",
+      "om": "Afaan Oromoo",
+      "ti": "ትግርኛ"
+    },
+    "empty": {
+      "title": "Nothing found",
+      "body": "Try changing your search or filters."
+    },
+    "actions": {
+      "call": "Call",
+      "copy": "Copy number",
+      "directions": "Directions"
+    },
+    "detail": {
+      "services": "Kinds of help",
+      "languages": "Languages",
+      "city": "City",
+      "hours": "Opening hours",
+      "cost": "Cost",
+      "lastVerified": "Last verified",
+      "email": "Email",
+      "website": "Website",
+      "demoNote": "This is a demo entry, not a real organisation. The number does not work. The real directory will replace it.",
+      "staleNote": "This entry has not been verified for more than six months. Call to check before you go."
+    }
+  },
+  "learn": {
+    "intro": "Short lessons with a quiz. Go at your own pace.",
+    "progress": "{{done}} of {{total}} lessons done",
+    "progressLabel": "Learning progress",
+    "saved": "Lessons you saved",
+    "doneOf": "{{done}} of {{total}} done",
+    "categories": {
+      "accountSecurity": {
+        "name": "Account security",
+        "description": "Passwords, two-step login and devices."
+      },
+      "privacy": {
+        "name": "Privacy",
+        "description": "Controlling what you share."
+      },
+      "recognisingAbuse": {
+        "name": "Recognising abuse",
+        "description": "Spotting insults, threats and stalking."
+      },
+      "scams": {
+        "name": "Scams and sextortion",
+        "description": "Fake jobs, prizes, romance and blackmail."
+      },
+      "evidence": {
+        "name": "Preserving evidence",
+        "description": "How to keep evidence that helps the police and the law."
+      },
+      "rights": {
+        "name": "Your legal rights",
+        "description": "A plain-language summary of the law."
+      },
+      "gettingHelp": {
+        "name": "Getting help",
+        "description": "How to find services."
+      },
+      "supportingFriend": {
+        "name": "Supporting a friend",
+        "description": "What to say and do for a friend who has been abused."
+      }
+    },
+    "unreviewed": "This summary has not yet been reviewed by a legal adviser. Do not treat it as legal advice.",
+    "minutes": "{{count}} min",
+    "completed": "Done",
+    "savedBadge": "Saved",
+    "notReviewed": "Not reviewed",
+    "save": "Save this lesson",
+    "unsave": "Remove from saved",
+    "startQuiz": "Start the quiz",
+    "correct": "Correct.",
+    "wrong": "Not quite.",
+    "check": "Check",
+    "finish": "Finish",
+    "score": "{{score}} of {{total}} right",
+    "todoTitle": "What to do",
+    "saved2": "Your progress is saved",
+    "saving": "Saving your progress…",
+    "nextLesson": "Next lesson",
+    "backToCategory": "Back to the category"
+  },
+  "security": {
+    "pin": {
+      "current": "Enter your current PIN",
+      "changeTitle": "Change PIN",
+      "disableTitle": "Turn off the lock",
+      "change": "Change PIN",
+      "disable": "Turn off the lock"
+    },
+    "lock": {
+      "title": "App lock",
+      "on": "App lock is on",
+      "off": "Lock the app with a PIN, so that anyone who picks up your phone cannot see your reports.",
+      "turnOn": "Set a PIN",
+      "idle": "Lock after this long without use",
+      "minutes": "{{count}} min",
+      "biometric": "Fingerprint or face unlock",
+      "biometricSoon": "Coming soon."
+    },
+    "quickExit": {
+      "title": "Quick exit",
+      "shake": "Shake the phone to leave",
+      "shakeHint": "A quick shake takes you to a neutral page. It can trigger by accident.",
+      "denied": "Motion access was not allowed."
+    },
+    "sessions": {
+      "title": "Devices signed in",
+      "hint": "These devices are signed in to your account. Sign out any you do not know.",
+      "thisDevice": "This device",
+      "signOut": "Sign out",
+      "signOutAll": "Sign out everywhere",
+      "confirmTitle": "Sign out on every device?",
+      "confirmBody": "You will be signed out here and on every other device. You will need to sign in again."
+    },
+    "footer": "The app lock protects your phone when someone else uses it. It locks after the time you choose and when the screen turns off."
+  },
+  "contacts": {
+    "intro": "Up to three people you can reach in an emergency. Their numbers are kept only on this phone, encrypted.",
+    "empty": {
+      "title": "No trusted contacts",
+      "body": "Add one or two people."
+    },
+    "remove": "Remove {{name}}",
+    "add": "Add a trusted contact",
+    "full": "You can add up to {{count}} people. Remove one to change.",
+    "name": "Name",
+    "addAction": "Add",
+    "errors": {
+      "name": "Please write a name"
+    },
+    "sosNote": "On the emergency help screen you can call these people or send them a pre-written message."
+  },
+  "data": {
+    "intro": "You can get a copy of your own data, or delete your account.",
+    "export": {
+      "title": "Export my data",
+      "body": "It holds your profile, your reports and the list of your evidence. Evidence files can be downloaded from the vault.",
+      "json": "Download JSON",
+      "pdf": "Save as PDF"
+    },
+    "delete": {
+      "title": "Delete my account",
+      "body": "Your account and all your reports will be deleted. Erasing can take up to 30 days. Votes you gave will be removed from the counts.",
+      "action": "Delete my account",
+      "confirmTitle": "Delete your account?",
+      "confirmBody": "Your reports, evidence and profile will be deleted. You may want to export your data first.",
+      "continue": "Continue",
+      "finalBody": "This cannot be undone. Your account will be erased for good within 30 days. Are you sure?",
+      "final": "Delete my account for good"
+    },
+    "print": {
+      "title": "My GASHA data",
+      "generated": "Prepared: {{date}}",
+      "reports": "Reports: {{count}}",
+      "evidence": "Evidence files: {{count}}",
+      "lessons": "Lessons completed: {{count}}",
+      "note": "The full details are in the JSON file."
+    }
+  },
+  "privacy": {
+    "intro": "What GASHA keeps about you, and what you can choose, in plain words.",
+    "stored": {
+      "title": "What is stored",
+      "phone": "The phone number or email you sign in with. It is never shown to anyone.",
+      "reports": "The reports and evidence you submit, visible only to you.",
+      "device": "On your phone: unfinished drafts, trusted contacts and your PIN (encrypted).",
+      "none": "No ads and no trackers. We never ask for your real name."
+    },
+    "choices": {
+      "title": "Your choices",
+      "share": "Sharing a report is your decision, and you can stop at any time.",
+      "delete": "You can delete any report, any evidence, or your whole account.",
+      "export": "You can export a copy of your own data at any time."
+    },
+    "limits": {
+      "title": "What GASHA cannot do",
+      "screenshots": "A web app cannot block screenshots or screen recording. So do not show private screens to others.",
+      "history": "We cannot erase your browser’s full history. Quick exit takes you to a neutral page; if you suspect more traces, clear your browser history."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "use": "Use GASHA for your own safety, and not to harm others.",
+      "ai": "AI Check is only help. It can be wrong and is not a legal conclusion.",
+      "safety": "If you are in danger, call the emergency numbers first.",
+      "draft": "These terms are a draft and will be reviewed by a legal adviser before launch."
+    },
+    "about": {
+      "title": "About GASHA",
+      "body": "GASHA is a digital safety and collective voice platform for women in Ethiopia. Protect your identity. Make your voice heard. Find the support you deserve."
+    }
   }
 }

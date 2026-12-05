@@ -9,6 +9,7 @@ export function TabBar() {
   const { t } = useTranslation()
   return (
     <nav
+      data-app-chrome
       aria-label={t('a11y.mainNavigation')}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface pb-safe lg:hidden"
     >

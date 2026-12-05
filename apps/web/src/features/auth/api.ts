@@ -23,7 +23,7 @@ export const authApi = {
 
   logout: () => api('/auth/logout', { method: 'POST', schema: z.unknown(), auth: false }),
 
-  updateProfile: (patch: Partial<Pick<User, 'alias' | 'avatarKey' | 'language'>>) =>
+  updateProfile: (patch: Partial<Pick<User, 'alias' | 'avatarKey' | 'language' | 'aiConsent'>>) =>
     api('/me', { method: 'PATCH', body: patch, schema: userSchema }),
 }
 

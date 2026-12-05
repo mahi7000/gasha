@@ -10,6 +10,7 @@ export interface MockUser {
   phoneVerified: boolean
   language: 'am' | 'en'
   ageConfirmed: boolean
+  aiConsent?: boolean
 }
 interface MockDb {
   users: Record<string, MockUser>
