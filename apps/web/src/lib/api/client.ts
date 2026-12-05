@@ -5,21 +5,30 @@ import { useSessionStore } from '@/store/session'
 import type { User } from '@/store/session'
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? '/v1'
+/** For things that cannot go through api(), such as the live-count stream. */
+export const API_BASE_URL = BASE_URL
 
 /** Carries the server's machine code. Its message text is never shown to users. */
 export class ApiError extends Error {
   readonly code: string
   readonly status: number
-  constructor(code: string, status: number) {
+  /** Seconds to wait before trying again, when the server says so (for example a new account's cool-down). */
+  readonly retryAfter?: number
+  constructor(code: string, status: number, retryAfter?: number) {
     super(code)
     this.name = 'ApiError'
     this.code = code
     this.status = status
+    this.retryAfter = retryAfter
   }
 }
 
 const errorEnvelope = z.object({
-  error: z.object({ code: z.string(), message: z.string().optional() }),
+  error: z.object({
+    code: z.string(),
+    message: z.string().optional(),
+    retryAfterSeconds: z.number().optional(),
+  }),
 })
 
 interface RequestOptions<T> {
@@ -42,6 +51,7 @@ const sessionResponse = z.object({
     phoneVerified: z.boolean(),
     language: z.enum(['am', 'en']),
     aiConsent: z.boolean().default(false),
+    cooldownUntil: z.string().nullable().default(null),
   }),
 })
 
@@ -102,14 +112,18 @@ export async function api<T>(path: string, options: RequestOptions<T>): Promise<
 
   if (!response.ok) {
     let code = 'unknown'
+    let retryAfter: number | undefined
     try {
       const parsed = errorEnvelope.safeParse(await response.json())
-      if (parsed.success) code = parsed.data.error.code
+      if (parsed.success) {
+        code = parsed.data.error.code
+        retryAfter = parsed.data.error.retryAfterSeconds
+      }
     } catch {
       // Non-JSON error body: keep "unknown".
     }
     if (response.status === 429) code = 'rate_limited'
-    throw new ApiError(code, response.status)
+    throw new ApiError(code, response.status, retryAfter)
   }
 
   if (response.status === 204) return undefined as T

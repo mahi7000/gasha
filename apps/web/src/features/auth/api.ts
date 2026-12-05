@@ -21,6 +21,13 @@ export const authApi = {
       auth: false,
     }),
 
+  /** For accounts that signed up with email: prove a phone number, so voting is allowed. */
+  requestPhoneVerification: (phone: string) =>
+    api('/auth/phone/request', { method: 'POST', body: { phone }, schema: otpRequestResponse }),
+
+  verifyPhone: (phone: string, code: string) =>
+    api('/auth/phone/verify', { method: 'POST', body: { phone, code }, schema: userSchema }),
+
   logout: () => api('/auth/logout', { method: 'POST', schema: z.unknown(), auth: false }),
 
   updateProfile: (patch: Partial<Pick<User, 'alias' | 'avatarKey' | 'language' | 'aiConsent'>>) =>

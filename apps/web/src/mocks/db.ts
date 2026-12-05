@@ -11,6 +11,7 @@ export interface MockUser {
   language: 'am' | 'en'
   ageConfirmed: boolean
   aiConsent?: boolean
+  createdAt?: string
 }
 interface MockDb {
   users: Record<string, MockUser>

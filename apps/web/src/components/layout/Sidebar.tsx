@@ -1,8 +1,9 @@
 import { NavLink } from 'react-router'
-import { Settings, Siren } from 'lucide-react'
+import { Bell, Settings, Siren } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '@/components/ui/Icon'
 import { BRAND_NAME } from '@/config/brand'
+import { useUnreadCount } from '@/features/notifications/hooks'
 import { useSosStore } from '@/store/sos'
 import { cn } from '@/utils/cn'
 import { Logo } from './Logo'
@@ -18,6 +19,7 @@ const linkClass = (isActive: boolean) =>
 export function Sidebar() {
   const { t } = useTranslation()
   const openSos = useSosStore((state) => state.openSos)
+  const unread = useUnreadCount().data ?? 0
   return (
     <aside
       data-app-chrome
@@ -52,6 +54,15 @@ export function Sidebar() {
           <Icon icon={Siren} size="button" />
           {t('nav.sos')}
         </button>
+        <NavLink to="/notifications" className={({ isActive }) => linkClass(isActive)}>
+          <Icon icon={Bell} size="button" />
+          {t('screens.notifications')}
+          {unread > 0 ? (
+            <span className="tabular ms-auto rounded-full bg-action px-2 text-small text-white">
+              {unread}
+            </span>
+          ) : null}
+        </NavLink>
         <NavLink to="/settings" className={({ isActive }) => linkClass(isActive)}>
           <Icon icon={Settings} size="button" />
           {t('screens.settings')}

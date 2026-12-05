@@ -5,18 +5,8 @@ import { AuthLayout } from '@/components/layout/AuthLayout'
 import { RootLayout } from '@/components/layout/RootLayout'
 import { RouteError } from '@/components/layout/RouteError'
 import { SensitiveLayout } from '@/components/layout/SensitiveLayout'
-import { ComingSoon } from '@/pages/ComingSoon'
 import { PublicOnly, RequireAuth } from '@/routes/guards'
 import type { RouteHandle, ScreenKey } from '@/routes/handle'
-
-/** Screens built in later phases: the route, tab and title already work. */
-function soon(
-  path: string,
-  titleKey: ScreenKey,
-  flags: Omit<RouteHandle, 'titleKey'> = {},
-): RouteObject {
-  return { path, element: <ComingSoon />, handle: { titleKey, ...flags } satisfies RouteHandle }
-}
 
 const page = (
   load: () => Promise<{ default: React.ComponentType }>,
@@ -130,6 +120,15 @@ export const router = createBrowserRouter([
                     back: true,
                   },
                 ),
+                screen(
+                  'dimtsachin/campaigns/new',
+                  'newCampaign',
+                  () => import('@/pages/dimtsachin/NewCampaign'),
+                  {
+                    sensitive: true,
+                    back: true,
+                  },
+                ),
                 screen('vault', 'vault', () => import('@/pages/vault/Vault'), {
                   sensitive: true,
                   back: true,
@@ -164,12 +163,44 @@ export const router = createBrowserRouter([
                 () => import('@/pages/protection/Impersonation'),
                 { back: true },
               ),
-              soon('dimtsachin', 'dimtsachin'),
-              soon('dimtsachin/petitions', 'petitions', { back: true }),
-              soon('dimtsachin/petitions/:id', 'petition', { back: true }),
-              soon('dimtsachin/campaigns/new', 'newCampaign', { back: true }),
-              soon('dimtsachin/mine', 'myCampaigns', { back: true }),
-              soon('dimtsachin/:id', 'campaign', { back: true }),
+              screen('dimtsachin', 'dimtsachin', () => import('@/pages/dimtsachin/Dimtsachin')),
+              screen(
+                'dimtsachin/petitions',
+                'petitions',
+                () => import('@/pages/dimtsachin/Petitions'),
+                { back: true },
+              ),
+              screen(
+                'dimtsachin/petitions/:id',
+                'petition',
+                () => import('@/pages/dimtsachin/PetitionDetail'),
+                { back: true },
+              ),
+
+              screen(
+                'dimtsachin/mine',
+                'myCampaigns',
+                () => import('@/pages/dimtsachin/MyCampaigns'),
+                { back: true },
+              ),
+              screen(
+                'dimtsachin/:id',
+                'campaign',
+                () => import('@/pages/dimtsachin/CampaignDetail'),
+                { back: true },
+              ),
+              screen(
+                'notifications',
+                'notifications',
+                () => import('@/pages/notifications/Notifications'),
+                { back: true },
+              ),
+              screen(
+                'settings/notifications',
+                'notifications',
+                () => import('@/pages/notifications/NotificationSettings'),
+                { back: true },
+              ),
               screen('support', 'support', () => import('@/pages/support/Support')),
               screen(
                 'support/help-me-choose',

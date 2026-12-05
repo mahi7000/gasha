@@ -35,6 +35,7 @@ interface RowDef {
 }
 
 const ROWS: readonly RowDef[] = [
+  { to: '/settings/notifications', icon: Bell, key: 'notifications', title: 'notifications' },
   { to: '/settings/security', icon: Lock, key: 'security', title: 'security' },
   { to: '/settings/privacy', icon: ShieldCheck, key: 'privacy', title: 'privacy' },
   {
@@ -149,13 +150,9 @@ export default function Settings() {
             </li>
           ))}
           {/* Built in later phases: shown so people know they are coming, but not usable yet. */}
-          {(['notifications', 'discreet'] as const).map((key) => (
+          {(['discreet'] as const).map((key) => (
             <li key={key} className="flex min-h-14 items-center gap-3 px-5 py-3 opacity-70">
-              <Icon
-                icon={key === 'notifications' ? Bell : EyeOff}
-                size="button"
-                className="text-plum-muted"
-              />
+              <Icon icon={EyeOff} size="button" className="text-plum-muted" />
               <span className="min-w-0 flex-1">
                 <span className="block text-body text-plum">{t(`settings.soon.${key}.title`)}</span>
                 <span className="block text-small text-plum-muted">
