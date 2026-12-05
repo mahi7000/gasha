@@ -19,41 +19,29 @@ interface AppLockState {
   cooldownUntil: number
   init: () => Promise<void>
   setupPin: (pin: string) => Promise<void>
-  /** Returns true when the PIN is right. */
+  /** Returns true when the PIN is right. Unlocks the app. */
   unlock: (pin: string) => Promise<boolean>
+  /**
+   * Checks the PIN without changing the lock state, for re-authentication before
+   * something private opens (the Evidence Vault, changing the PIN). Shares the
+   * attempt counter and cool-down with unlock, so it cannot be used to guess faster.
+   */
+  verify: (pin: string) => Promise<boolean>
   /** Locks the screen and clears sensitive data held in memory (plan 4.2.3). */
   lock: () => void
   disable: () => Promise<void>
 }
 
-export const useAppLockStore = create<AppLockState>((set, get) => ({
-  ready: false,
-  enabled: false,
-  locked: false,
-  failedAttempts: 0,
-  cooldownUntil: 0,
-
-  init: async () => {
-    const record = await storage.get<PinRecord>('meta', PIN_KEY)
-    // A device with a PIN starts locked on every fresh launch.
-    set({ ready: true, enabled: Boolean(record), locked: Boolean(record) })
-  },
-
-  setupPin: async (pin) => {
-    await storage.set('meta', PIN_KEY, await hashPin(pin))
-    set({ enabled: true, locked: false, failedAttempts: 0, cooldownUntil: 0 })
-  },
-
-  unlock: async (pin) => {
-    const { cooldownUntil } = get()
-    if (Date.now() < cooldownUntil) return false
+export const useAppLockStore = create<AppLockState>((set, get) => {
+  const check = async (pin: string): Promise<boolean> => {
+    if (Date.now() < get().cooldownUntil) return false
     const record = await storage.get<PinRecord>('meta', PIN_KEY)
     if (!record) {
       set({ locked: false, enabled: false })
       return true
     }
     if (await verifyPin(pin, record)) {
-      set({ locked: false, failedAttempts: 0, cooldownUntil: 0 })
+      set({ failedAttempts: 0, cooldownUntil: 0 })
       return true
     }
     const failedAttempts = get().failedAttempts + 1
@@ -63,16 +51,43 @@ export const useAppLockStore = create<AppLockState>((set, get) => ({
         : { failedAttempts },
     )
     return false
-  },
+  }
 
-  lock: () => {
-    if (!get().enabled) return
-    useSensitiveStore.getState().wipe()
-    set({ locked: true })
-  },
+  return {
+    ready: false,
+    enabled: false,
+    locked: false,
+    failedAttempts: 0,
+    cooldownUntil: 0,
 
-  disable: async () => {
-    await storage.delete('meta', PIN_KEY)
-    set({ enabled: false, locked: false, failedAttempts: 0, cooldownUntil: 0 })
-  },
-}))
+    init: async () => {
+      const record = await storage.get<PinRecord>('meta', PIN_KEY)
+      // A device with a PIN starts locked on every fresh launch.
+      set({ ready: true, enabled: Boolean(record), locked: Boolean(record) })
+    },
+
+    setupPin: async (pin) => {
+      await storage.set('meta', PIN_KEY, await hashPin(pin))
+      set({ enabled: true, locked: false, failedAttempts: 0, cooldownUntil: 0 })
+    },
+
+    unlock: async (pin) => {
+      const ok = await check(pin)
+      if (ok) set({ locked: false })
+      return ok
+    },
+
+    verify: check,
+
+    lock: () => {
+      if (!get().enabled) return
+      useSensitiveStore.getState().wipe()
+      set({ locked: true })
+    },
+
+    disable: async () => {
+      await storage.delete('meta', PIN_KEY)
+      set({ enabled: false, locked: false, failedAttempts: 0, cooldownUntil: 0 })
+    },
+  }
+})

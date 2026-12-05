@@ -6,6 +6,7 @@ export interface User {
   avatarKey: string | null
   phoneVerified: boolean
   language: 'am' | 'en'
+  aiConsent: boolean
 }
 
 export type SessionStatus = 'loading' | 'authenticated' | 'anonymous'

@@ -234,3 +234,21 @@
   background-size: 200% 100%;
   animation: gasha-shimmer 1.6s linear infinite;
 }
+
+/* Printing (the report export): drop the app's menus, buttons and padding, and use plain black on white. */
+@media print {
+  [data-app-chrome] {
+    display: none !important;
+  }
+  [data-app-shell] {
+    padding-left: 0 !important;
+  }
+  [data-app-shell] main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}

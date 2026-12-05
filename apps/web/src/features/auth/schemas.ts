@@ -7,6 +7,8 @@ export const userSchema = z.object({
   avatarKey: z.string().nullable(),
   phoneVerified: z.boolean(),
   language: z.enum(['am', 'en']),
+  /** Agreed to the AI Check notice (FR-AI-12). Kept in the profile, not in a cookie. */
+  aiConsent: z.boolean().default(false),
 })
 
 export const otpRequestResponse = z.object({ resendAfterSeconds: z.number() })

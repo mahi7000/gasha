@@ -19,7 +19,10 @@ export function Sidebar() {
   const { t } = useTranslation()
   const openSos = useSosStore((state) => state.openSos)
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col gap-6 border-r border-line bg-surface px-4 py-6 lg:flex">
+    <aside
+      data-app-chrome
+      className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col gap-6 border-r border-line bg-surface px-4 py-6 lg:flex"
+    >
       <div className="flex items-center gap-3 px-2">
         <Logo size={40} />
         <span className="font-display text-h2 text-plum">{BRAND_NAME}</span>

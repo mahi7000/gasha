@@ -32,6 +32,9 @@ export const storage = {
   async delete(store: StoreName, key: string): Promise<void> {
     await (await getDb()).delete(store, key)
   },
+  async keys(store: StoreName): Promise<string[]> {
+    return (await (await getDb()).getAllKeys(store)).map(String)
+  },
   async clear(store: StoreName): Promise<void> {
     await (await getDb()).clear(store)
   },
