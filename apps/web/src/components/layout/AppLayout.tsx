@@ -5,6 +5,7 @@ import { Outlet } from 'react-router'
 import { SosSheet } from '@/components/safety/SosSheet'
 import { Icon } from '@/components/ui/Icon'
 import { BRAND_NAME } from '@/config/brand'
+import { useQueuedReportFlush } from '@/features/reports/hooks'
 import { useRouteHandle } from '@/routes/useRouteHandle'
 import { useSosStore } from '@/store/sos'
 import { Sidebar } from './Sidebar'
@@ -19,6 +20,7 @@ export function AppLayout() {
   const { t } = useTranslation()
   const handle = useRouteHandle()
   const openSos = useSosStore((state) => state.openSos)
+  useQueuedReportFlush()
   const title = handle.titleKey ? t(`screens.${handle.titleKey}`) : ''
 
   useEffect(() => {
@@ -26,7 +28,7 @@ export function AppLayout() {
   }, [title])
 
   return (
-    <div className="min-h-dvh lg:pl-64">
+    <div data-app-shell className="min-h-dvh lg:pl-64">
       <Sidebar />
       <TopBar />
       <main
@@ -38,6 +40,7 @@ export function AppLayout() {
       </main>
       <TabBar />
       <button
+        data-app-chrome
         type="button"
         onClick={openSos}
         aria-label={t('nav.sos')}

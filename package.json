@@ -16,6 +16,7 @@
     "lint": "pnpm --filter @gasha/web lint",
     "typecheck": "pnpm --filter @gasha/web typecheck",
     "i18n:check": "pnpm --filter @gasha/web i18n:check",
+    "guides": "pnpm --filter @gasha/web guides",
     "format": "prettier --write .",
     "prepare": "husky"
   },

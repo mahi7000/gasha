@@ -1,31 +1,28 @@
-import { FileText, Lightbulb, ListChecks, Megaphone, ScanSearch, Siren } from 'lucide-react'
+import {
+  FileText,
+  Lightbulb,
+  ListChecks,
+  Megaphone,
+  ScanSearch,
+  ShieldCheck,
+  Siren,
+} from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { z } from 'zod'
 import { ScoreRing } from '@/components/safety/ScoreRing'
 import { buttonClasses } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { IconTile } from '@/components/ui/IconTile'
 import { Skeleton, SkeletonGroup, SkeletonText } from '@/components/ui/Skeleton'
-import { api } from '@/lib/api/client'
+import { useHome } from '@/features/home/hooks'
+import { PLATFORM_NAMES, parseItemId } from '@/features/protection/catalog'
 import { useSessionStore } from '@/store/session'
 import { useSosStore } from '@/store/sos'
 import { cn } from '@/utils/cn'
 
-const homeSchema = z.object({
-  safetyScore: z.number(),
-  nextStep: z.object({ id: z.string() }).nullable(),
-  tip: z.object({ id: z.string() }).nullable(),
-  featuredCampaign: z.unknown().nullable(),
-})
-
-const STEP_IDS = ['enable2fa'] as const
 const TIP_IDS = ['links', 'privacy', 'evidence'] as const
-const isStep = (id: string): id is (typeof STEP_IDS)[number] =>
-  (STEP_IDS as readonly string[]).includes(id)
 const isTip = (id: string): id is (typeof TIP_IDS)[number] =>
   (TIP_IDS as readonly string[]).includes(id)
 
@@ -79,9 +76,10 @@ export default function Home() {
   const { t } = useTranslation()
   const alias = useSessionStore((state) => state.user?.alias)
   const openSos = useSosStore((state) => state.openSos)
-  const home = useQuery({ queryKey: ['home'], queryFn: () => api('/home', { schema: homeSchema }) })
+  const home = useHome()
 
   const greeting = alias ? t('home.greetingNamed', { name: alias }) : t('home.greeting')
+  const nextStep = home.data?.nextStep ? parseItemId(home.data.nextStep.id) : null
 
   return (
     <div className="flex flex-col gap-6">
@@ -108,25 +106,30 @@ export default function Home() {
             <h2 id="quick-title" className="mb-3">
               {t('home.quick.title')}
             </h2>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <QuickAction icon={ScanSearch} label={t('home.quick.aiCheck')} to="/ai-check" />
               <QuickAction icon={FileText} label={t('home.quick.report')} to="/reports/new" />
+              <QuickAction icon={ShieldCheck} label={t('home.quick.protection')} to="/protection" />
               <QuickAction icon={Siren} label={t('home.quick.sos')} onClick={openSos} />
             </div>
           </section>
 
           <div className="grid gap-4 md:grid-cols-2">
-            {home.data.nextStep && isStep(home.data.nextStep.id) ? (
+            {nextStep ? (
               <Card>
                 <div className="flex items-start gap-3">
                   <IconTile icon={ListChecks} />
                   <div>
                     <h2>{t('home.next.title')}</h2>
-                    <p className="mt-1 text-body">{t(`home.steps.${home.data.nextStep.id}`)}</p>
+                    <p className="mt-1 text-body">
+                      {t(`protection.topics.${nextStep.topic}.action`, {
+                        platform: PLATFORM_NAMES[nextStep.platform],
+                      })}
+                    </p>
                   </div>
                 </div>
                 <Link
-                  to="/protection/checkup"
+                  to={`/protection/checkup?platform=${nextStep.platform}&item=${nextStep.topic}`}
                   className={cn(buttonClasses({ variant: 'secondary' }), 'mt-4')}
                 >
                   {t('home.next.action')}

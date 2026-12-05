@@ -63,6 +63,7 @@ export function ToastViewport() {
   const dismiss = useToastStore((state) => state.dismiss)
   return (
     <div
+      data-app-chrome
       aria-live="polite"
       className="pointer-events-none fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 flex flex-col items-center gap-2 px-5"
     >

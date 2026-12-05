@@ -17,6 +17,7 @@ export function TopBar() {
 
   return (
     <header
+      data-app-chrome
       className={cn(
         'sticky top-0 z-30 border-b border-line bg-cream pt-safe',
         // Home has no title, so on desktop (sidebar visible) the bar would be an empty strip.

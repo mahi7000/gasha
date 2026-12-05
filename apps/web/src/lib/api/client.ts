@@ -41,6 +41,7 @@ const sessionResponse = z.object({
     avatarKey: z.string().nullable(),
     phoneVerified: z.boolean(),
     language: z.enum(['am', 'en']),
+    aiConsent: z.boolean().default(false),
   }),
 })
 
@@ -72,7 +73,10 @@ export function refreshSession(): Promise<boolean> {
 
 async function send<T>(path: string, options: RequestOptions<T>): Promise<Response> {
   const headers: Record<string, string> = { Accept: 'application/json' }
-  if (options.body !== undefined) headers['Content-Type'] = 'application/json'
+  // Files (a screenshot, a voice note) go as they are; everything else is JSON.
+  const blob = options.body instanceof Blob ? options.body : null
+  if (blob) headers['Content-Type'] = blob.type || 'application/octet-stream'
+  else if (options.body !== undefined) headers['Content-Type'] = 'application/json'
   if (options.idempotencyKey) headers['Idempotency-Key'] = options.idempotencyKey
   const token = useSessionStore.getState().accessToken
   if (options.auth !== false && token) headers.Authorization = `Bearer ${token}`
@@ -80,7 +84,7 @@ async function send<T>(path: string, options: RequestOptions<T>): Promise<Respon
     return await fetch(`${BASE_URL}${path}`, {
       method: options.method ?? 'GET',
       headers,
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      body: options.body === undefined ? undefined : (blob ?? JSON.stringify(options.body)),
       credentials: 'include',
     })
   } catch {
