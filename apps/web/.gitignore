@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Guide screenshots: only the processed WebP files are committed.
+# Raw phone captures (PNG/JPG) are converted and deleted by `pnpm guides`.
+public/guides/**/*.png
+public/guides/**/*.jpg
+public/guides/**/*.jpeg
