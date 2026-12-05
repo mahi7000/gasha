@@ -1,0 +1,322 @@
+{
+  "common": {
+    "appName": "ጋሻ",
+    "continue": "ቀጥል",
+    "next": "ቀጣይ",
+    "back": "ተመለስ",
+    "close": "ዝጋ",
+    "skip": "ዝለል",
+    "cancel": "ይቅር",
+    "save": "አስቀምጥ",
+    "done": "ጨርስ",
+    "retry": "እንደገና ሞክር",
+    "delete": "ሰርዝ",
+    "copy": "ቅዳ",
+    "copied": "ተቀድቷል",
+    "share": "አጋራ",
+    "search": "ፈልግ",
+    "loading": "በመጫን ላይ",
+    "optional": "አማራጭ",
+    "yes": "አዎ",
+    "no": "አይ"
+  },
+  "a11y": {
+    "skipToContent": "ወደ ዋናው ይዘት ዝለል",
+    "mainNavigation": "ዋና ዝርዝር",
+    "languageSwitcher": "ቋንቋ ቀይር"
+  },
+  "nav": {
+    "home": "መነሻ",
+    "aiCheck": "ፈትሽ",
+    "report": "ሪፖርት",
+    "dimtsachin": "ድምፃችን",
+    "support": "ድጋፍ",
+    "sos": "አስቸኳይ እርዳታ"
+  },
+  "quickExit": {
+    "label": "ፈጣን መውጫ",
+    "aria": "ከመተግበሪያው በፍጥነት ውጣ",
+    "hint": "ወዲያውኑ ወደ ገለልተኛ ገጽ ይወስድዎታል።"
+  },
+  "ui": {
+    "counter": "{{current}} / {{max}}",
+    "stepper": {
+      "label": "ደረጃ {{current}} ከ {{total}}"
+    },
+    "progress": {
+      "label": "{{value}}%"
+    },
+    "toast": {
+      "dismiss": "መልዕክቱን ዝጋ"
+    },
+    "sheet": {
+      "close": "ዝጋ"
+    },
+    "input": {
+      "optional": "(አማራጭ)"
+    },
+    "skeleton": {
+      "loading": "በመጫን ላይ"
+    },
+    "error": {
+      "title": "የሆነ ችግር ተፈጥሯል",
+      "description": "ይህን ማድረግ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+    },
+    "offline": {
+      "message": "ከመስመር ውጭ ነዎት። የተቀመጡ ይዘቶች ብቻ ይታያሉ።"
+    },
+    "update": {
+      "message": "አዲስ ስሪት ዝግጁ ነው።",
+      "action": "አድስ",
+      "dismiss": "አሁን አይደለም"
+    },
+    "vote": {
+      "label": "አብሬያት ነኝ"
+    },
+    "solidarity": {
+      "notice": "ድምጽ መስጠት አብሮነትን ያሳያል፤ ትኩረትም እንዲሰጥ ይጠይቃል። አንድ ክስ እውነት መሆን አለመሆኑን አይወስንም።"
+    },
+    "severity": {
+      "low": "ዝቅተኛ",
+      "medium": "መካከለኛ",
+      "high": "ከፍተኛ",
+      "critical": "ወሳኝ"
+    },
+    "status": {
+      "verified": "የተረጋገጠ",
+      "stale": "እንደገና መረጋገጥ ያስፈልገዋል"
+    }
+  },
+  "screens": {
+    "welcome": "እንኳን ደህና መጡ",
+    "language": "ቋንቋ",
+    "install": "መተግበሪያውን ጫን",
+    "onboarding": "ጋሻን ይወቁ",
+    "login": "ይግቡ",
+    "otp": "ኮድ ያረጋግጡ",
+    "alias": "ቅጽል ስም",
+    "appLock": "የመተግበሪያ መቆለፊያ",
+    "home": "መነሻ",
+    "aiCheck": "የመልዕክት ፍተሻ",
+    "protection": "ጥበቃ",
+    "checkup": "የደህንነት ፍተሻ",
+    "linkCheck": "የአገናኝ ፍተሻ",
+    "impersonation": "የሐሰተኛ አካውንት መመሪያ",
+    "reports": "ሪፖርቶቼ",
+    "reportNew": "አዲስ ሪፖርት",
+    "reportDetail": "የሪፖርት ዝርዝር",
+    "vault": "የማስረጃ ማከማቻ",
+    "timeline": "የሁነቶች ቅደም ተከተል",
+    "share": "ሪፖርት አጋራ",
+    "routing": "የት ማመልከት እንደሚቻል",
+    "dimtsachin": "ድምፃችን",
+    "campaign": "ዘመቻ",
+    "petitions": "አቤቱታዎች",
+    "petition": "አቤቱታ",
+    "newCampaign": "አዲስ ዘመቻ",
+    "myCampaigns": "የእኔ ዘመቻዎች",
+    "support": "ድጋፍ",
+    "organization": "ድርጅት",
+    "helpMe": "ትክክለኛውን ድጋፍ ምረጥ",
+    "learn": "ትምህርት",
+    "learnCategory": "ምድብ",
+    "lesson": "ትምህርት",
+    "settings": "ቅንብሮች",
+    "security": "ደህንነት",
+    "privacy": "ግላዊነት",
+    "trustedContacts": "የታመኑ ሰዎች",
+    "data": "የእኔ መረጃ"
+  },
+  "comingSoon": {
+    "description": "ይህ ገጽ በቀጣዩ ደረጃ ይዘጋጃል።"
+  },
+  "errors": {
+    "unknown": "የሆነ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+    "network": "ግንኙነት የለም። ኢንተርኔትዎን ያረጋግጡና እንደገና ይሞክሩ።",
+    "invalid_identifier": "ያስገቡት መረጃ ትክክል አይደለም።",
+    "otp_invalid": "ኮዱ ትክክል አይደለም። እንደገና ይሞክሩ።",
+    "otp_expired": "ኮዱ ጊዜው አልፏል። አዲስ ኮድ ይጠይቁ።",
+    "rate_limited": "ብዙ ጊዜ ሞክረዋል። ጥቂት ቆይተው እንደገና ይሞክሩ።",
+    "unauthenticated": "እባክዎ እንደገና ይግቡ።"
+  },
+  "welcome": {
+    "tagline": "ማንነትዎን ይጠብቁ። ድምፅዎን ያሰሙ። የሚገባዎትን ድጋፍ ያግኙ።",
+    "start": "ጀምር"
+  },
+  "language": {
+    "title": "ቋንቋዎን ይምረጡ",
+    "subtitle": "በኋላ በቅንብሮች ውስጥ መቀየር ይችላሉ።"
+  },
+  "install": {
+    "title": "ጋሻን ወደ መነሻ ገጽ ያክሉ",
+    "subtitle": "እንደ መተግበሪያ ይከፈታል። ማሳወቂያዎች የሚሠሩት መተግበሪያው ሲጫን ብቻ ነው።",
+    "androidAction": "ጫን",
+    "iosTitle": "በአይፎን ላይ",
+    "iosStep1": "በሳፋሪ ውስጥ “አጋራ” የሚለውን ቁልፍ ይንኩ",
+    "iosStep2": "“ወደ መነሻ ገጽ አክል” የሚለውን ይምረጡ",
+    "iosStep3": "“አክል” የሚለውን ይንኩ",
+    "other": "በአሳሽዎ ምናሌ ውስጥ “መተግበሪያ ጫን” ወይም “ወደ መነሻ ገጽ አክል” ይፈልጉ።",
+    "skip": "አሁን አይደለም"
+  },
+  "onboarding": {
+    "progress": "ስላይድ {{current}} ከ {{total}}",
+    "start": "ጀምር",
+    "what": {
+      "title": "ጋሻ ምን ያደርጋል",
+      "body": "መልዕክቶችን እንዲፈትሹ፣ ማስረጃ እንዲያስቀምጡ፣ ድጋፍ እንዲያገኙና ከሌሎች ሴቶች ጋር ድምፅ እንዲያሰሙ ይረዳዎታል።"
+    },
+    "data": {
+      "title": "የሚቀመጥ መረጃ",
+      "body": "ትክክለኛ ስምዎ አይጠየቅም። ሪፖርቶችና ማስረጃዎች በመሣሪያዎ ላይ ተመስጥረው ይቀመጣሉ። ማስታወቂያም ሆነ መከታተያ የለም።"
+    },
+    "private": {
+      "title": "ሁሉም በነባሪ ግላዊ ነው",
+      "body": "ሪፖርትዎን እርስዎ ብቻ ያዩታል። ማጋራትም ሆነ ማሳተም የእርስዎ ውሳኔ ነው።"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "ይግቡ ወይም ይመዝገቡ",
+      "subtitle": "ኮድ እንልክልዎታለን። የይለፍ ቃል አያስፈልግም።",
+      "phoneTab": "ስልክ",
+      "emailTab": "ኢሜይል",
+      "phoneLabel": "የስልክ ቁጥር",
+      "phoneHelper": "ለምሳሌ 0912 345 678",
+      "emailLabel": "ኢሜይል",
+      "ageConfirm": "ዕድሜዬ 18 ዓመት ወይም ከዚያ በላይ ነው",
+      "sendCode": "ኮድ ላክ",
+      "privacyNote": "ስምዎን አንጠይቅም። ስልክ ቁጥርዎ ለማንም አይታይም።"
+    },
+    "errors": {
+      "phoneInvalid": "ትክክለኛ የኢትዮጵያ ስልክ ቁጥር ያስገቡ (ለምሳሌ 0912 345 678)",
+      "emailInvalid": "ትክክለኛ ኢሜይል ያስገቡ",
+      "ageRequired": "ለመቀጠል ዕድሜዎን ማረጋገጥ ያስፈልጋል",
+      "codeInvalid": "ባለ 6 አሃዝ ኮድ ያስገቡ",
+      "aliasTooLong": "ቅጽል ስም ከ24 ፊደል መብለጥ የለበትም",
+      "pinMismatch": "ሁለቱ ፒኖች አይመሳሰሉም"
+    },
+    "otp": {
+      "title": "ኮዱን ያስገቡ",
+      "subtitle": "ባለ 6 አሃዝ ኮድ ወደ {{target}} ልከናል።",
+      "codeLabel": "የማረጋገጫ ኮድ",
+      "resendIn": "እንደገና ለመላክ {{seconds}} ሰከንድ ይጠብቁ",
+      "resend": "ኮዱን እንደገና ላክ",
+      "useEmail": "በምትኩ ኢሜይል ይጠቀሙ",
+      "usePhone": "በምትኩ ስልክ ይጠቀሙ",
+      "verify": "አረጋግጥ",
+      "demoHint": "የማሳያ ኮድ፦ {{code}}",
+      "resent": "አዲስ ኮድ ተልኳል"
+    },
+    "alias": {
+      "title": "ቅጽል ስም ይምረጡ",
+      "subtitle": "ስምዎን አንጠይቅም። ቅጽል ስምና ምልክት አማራጭ ናቸው።",
+      "aliasLabel": "ቅጽል ስም",
+      "aliasHelper": "ወደ እርስዎ ሊያመራ የማይችል ስም ይምረጡ",
+      "avatarLegend": "ምልክት ይምረጡ",
+      "save": "አስቀምጥና ቀጥል"
+    },
+    "avatars": {
+      "flower": "አበባ",
+      "leaf": "ቅጠል",
+      "sun": "ፀሐይ",
+      "moon": "ጨረቃ",
+      "star": "ኮከብ",
+      "mountain": "ተራራ",
+      "bird": "ወፍ",
+      "shell": "ዛጎል"
+    },
+    "appLock": {
+      "title": "መተግበሪያውን በፒን ይቆልፉ",
+      "subtitle": "ማንም መሣሪያዎን ቢይዝ ሪፖርቶችዎን ማየት አይችልም።",
+      "recommended": "ይህን እንመክራለን",
+      "createTitle": "ባለ 6 አሃዝ ፒን ይፍጠሩ",
+      "confirmTitle": "ፒኑን እንደገና ያስገቡ",
+      "skip": "ያለ ፒን ቀጥል",
+      "biometricNote": "የጣት አሻራ ወይም የፊት መክፈቻ በኋላ በቅንብሮች ውስጥ ይታከላል።"
+    }
+  },
+  "pin": {
+    "delete": "የመጨረሻውን አሃዝ ሰርዝ",
+    "progress": "{{filled}} ከ {{total}} አሃዞች"
+  },
+  "lock": {
+    "title": "መተግበሪያው ተቆልፏል",
+    "subtitle": "ለመክፈት ፒንዎን ያስገቡ።",
+    "wrongPin": "ፒኑ ትክክል አይደለም። {{count}} ሙከራ ቀርቷል።",
+    "cooldown": "ብዙ ጊዜ ሞክረዋል። ከ{{seconds}} ሰከንድ በኋላ እንደገና ይሞክሩ።",
+    "forgot": "ፒኑን ረስተዋል?",
+    "signOut": "ዘግተው እንደገና ይጀምሩ",
+    "signOutHint": "ይህ በዚህ መሣሪያ ላይ የተቀመጡ መረጃዎችን ያጠፋል።"
+  },
+  "home": {
+    "greeting": "ሰላም",
+    "greetingNamed": "ሰላም፣ {{name}}",
+    "score": {
+      "title": "የደህንነት ነጥብዎ",
+      "outOf": "ከ 100",
+      "hint": "የደህንነት ደረጃዎችን ሲያጠናቅቁ ይጨምራል።",
+      "label": "የደህንነት ነጥብ {{value}} ከ 100"
+    },
+    "quick": {
+      "title": "ፈጣን እርምጃዎች",
+      "aiCheck": "መልዕክት ፈትሽ",
+      "report": "ሪፖርት አድርግ",
+      "sos": "አስቸኳይ እርዳታ"
+    },
+    "next": {
+      "title": "ቀጣይ የሚመከር እርምጃ",
+      "action": "ጀምር"
+    },
+    "steps": {
+      "enable2fa": "የፌስቡክ አካውንትዎን በሁለት ደረጃ መግቢያ ያጠናክሩ"
+    },
+    "tip": {
+      "title": "የዕለቱ ምክር"
+    },
+    "tips": {
+      "links": "የማያውቁትን አገናኝ ከመንካትዎ በፊት ይፈትሹት።",
+      "privacy": "የመገለጫዎን ግላዊነት በየጊዜው ያረጋግጡ።",
+      "evidence": "ዛቻ ሲደርስዎ ከመሰረዝዎ በፊት ቅጽበታዊ ገጽ እይታ ያንሱ።"
+    },
+    "featured": {
+      "title": "ከድምፃችን",
+      "empty": "ዘመቻዎችና አቤቱታዎች እዚህ ይታያሉ።",
+      "open": "ድምፃችንን ክፈት"
+    },
+    "learn": "ትምህርቶችን ይመልከቱ"
+  },
+  "sos": {
+    "title": "አስቸኳይ እርዳታ",
+    "description": "አደጋ ላይ ከሆኑ አሁኑኑ ይደውሉ። ጥሪው በቀጥታ ወደዚያ አገልግሎት ይደርሳል።",
+    "call": "{{name}} ደውል",
+    "services": {
+      "police": "ፖሊስ",
+      "ambulance": "አምቡላንስ",
+      "fire": "እሳት አደጋ"
+    },
+    "trusted": {
+      "title": "የታመነ ሰው ደውል",
+      "hint": "በቅንብሮች ውስጥ የታመኑ ሰዎችን ማከል ይችላሉ።"
+    },
+    "support": "የድጋፍ አገልግሎቶችን ፈልግ"
+  },
+  "neutral": {
+    "pageTitle": "የአየር ሁኔታ",
+    "city": "አዲስ አበባ",
+    "condition": "ከፊል ደመናማ",
+    "high": "ከፍተኛ",
+    "low": "ዝቅተኛ",
+    "forecast": "የ5 ቀን ትንበያ",
+    "days": {
+      "d1": "ሰኞ",
+      "d2": "ማክሰኞ",
+      "d3": "ረቡዕ",
+      "d4": "ሐሙስ",
+      "d5": "ዓርብ"
+    }
+  },
+  "topbar": {
+    "back": "ተመለስ",
+    "settings": "ቅንብሮች"
+  }
+}

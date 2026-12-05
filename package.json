@@ -1,0 +1,31 @@
+{
+  "name": "gasha",
+  "private": true,
+  "version": "0.0.0",
+  "description": "GASHA ጋሻ - Amharic-first digital safety and collective advocacy PWA",
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "dev": "pnpm --filter @gasha/web dev",
+    "build": "pnpm --filter @gasha/web build",
+    "preview": "pnpm --filter @gasha/web preview",
+    "test": "pnpm --filter @gasha/web test",
+    "test:e2e": "pnpm --filter @gasha/web test:e2e",
+    "lint": "pnpm --filter @gasha/web lint",
+    "typecheck": "pnpm --filter @gasha/web typecheck",
+    "i18n:check": "pnpm --filter @gasha/web i18n:check",
+    "format": "prettier --write .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.0.0",
+    "prettier": "^3.6.0"
+  },
+  "lint-staged": {
+    "apps/web/**/*.{ts,tsx}": [
+      "prettier --write",
+      "pnpm --filter @gasha/web exec eslint --fix --no-warn-ignored"
+    ],
+    "*.{json,css,md,yml,yaml,html}": "prettier --write"
+  }
+}
