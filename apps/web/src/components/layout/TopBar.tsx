@@ -1,9 +1,10 @@
-import { ArrowLeft, Settings } from 'lucide-react'
+import { ArrowLeft, Bell, Settings } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { QuickExitChip } from '@/components/safety/QuickExitChip'
 import { Icon } from '@/components/ui/Icon'
 import { BRAND_NAME } from '@/config/brand'
+import { useUnreadCount } from '@/features/notifications/hooks'
 import { useRouteHandle } from '@/routes/useRouteHandle'
 import { cn } from '@/utils/cn'
 import { Logo } from './Logo'
@@ -13,6 +14,7 @@ export function TopBar() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const handle = useRouteHandle()
+  const unread = useUnreadCount().data ?? 0
   const title = handle.titleKey ? t(`screens.${handle.titleKey}`) : ''
 
   return (
@@ -46,9 +48,30 @@ export function TopBar() {
         <div className="ml-auto flex shrink-0 items-center gap-1">
           {handle.sensitive ? <QuickExitChip /> : null}
           <Link
+            to="/notifications"
+            aria-label={
+              unread > 0
+                ? t('notifications.bellUnread', { count: unread })
+                : t('notifications.bell')
+            }
+            className="relative inline-flex size-12 items-center justify-center rounded-full text-plum hover:bg-peach"
+          >
+            <Icon icon={Bell} size="button" />
+            {unread > 0 ? (
+              <span
+                aria-hidden="true"
+                className="absolute end-3 top-3 size-2.5 rounded-full bg-magenta ring-2 ring-cream"
+              />
+            ) : null}
+          </Link>
+          <Link
             to="/settings"
             aria-label={t('topbar.settings')}
-            className="inline-flex size-12 items-center justify-center rounded-full text-plum hover:bg-peach lg:hidden"
+            className={cn(
+              'inline-flex size-12 items-center justify-center rounded-full text-plum hover:bg-peach lg:hidden',
+              // Private screens already hold the Quick Exit chip and the bell; keep the title readable.
+              handle.sensitive && 'hidden',
+            )}
           >
             <Icon icon={Settings} size="button" />
           </Link>

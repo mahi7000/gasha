@@ -128,7 +128,8 @@
     "trustedContacts": "Trusted contacts",
     "data": "My data",
     "passwordHelper": "Password helper",
-    "reportExport": "Report summary"
+    "reportExport": "Report summary",
+    "notifications": "Notifications"
   },
   "comingSoon": {
     "description": "This screen is built in a later phase."
@@ -148,7 +149,11 @@
     "hash_mismatch": "The file changed while it was being sent. Please try again.",
     "link_expired": "This link has expired. Please open the file again.",
     "link_invalid": "This link is not valid.",
-    "unsupported_type": "This kind of file is not supported."
+    "unsupported_type": "This kind of file is not supported.",
+    "phone_not_verified": "Please verify your phone number first.",
+    "cooldown": "New accounts have to wait a little before doing this. Please try again soon.",
+    "consent_required": "Please agree to all three statements.",
+    "invalid_state": "That cannot be done in the current state."
   },
   "welcome": {
     "tagline": "Protect your identity. Make your voice heard. Find the support you deserve.",
@@ -346,7 +351,8 @@
       "security": "App lock and idle time",
       "privacy": "What GASHA stores and how",
       "trustedContacts": "People to reach in an emergency",
-      "data": "Export or delete your data"
+      "data": "Export or delete your data",
+      "notifications": "Kinds of update and quiet hours"
     },
     "signOut": {
       "row": "Sign out",
@@ -1241,5 +1247,375 @@
       "title": "About GASHA",
       "body": "GASHA is a digital safety and collective voice platform for women in Ethiopia. Protect your identity. Make your voice heard. Find the support you deserve."
     }
+  },
+  "dimtsachin": {
+    "hero": {
+      "title": "Our Voice",
+      "body": "Together, our voice is heard. Every campaign is reviewed before it is published, and personal details are removed."
+    },
+    "start": "Start a campaign",
+    "tabs": {
+      "campaigns": "Campaigns"
+    },
+    "filters": {
+      "category": "Category",
+      "all": "All",
+      "sort": "Sort by"
+    },
+    "categories": {
+      "harassment": "Harassment",
+      "impersonation": "Impersonation",
+      "blackmail": "Blackmail",
+      "platform": "Platform accountability",
+      "other": "Other"
+    },
+    "sorts": {
+      "trending": "Trending",
+      "new": "New",
+      "supported": "Most supported"
+    },
+    "empty": {
+      "title": "No campaigns",
+      "body": "Try another category, or come back later."
+    },
+    "loadMore": "Show more",
+    "demo": "Demo entry",
+    "demoNote": "This is a demo campaign. It is an invented story, not a real person’s.",
+    "votes": "{{count}} stand with her",
+    "voteTitle": "Support",
+    "standWithHer": "stand with her",
+    "youStand": "You stand with her",
+    "votingClosed": "This campaign is not open for votes.",
+    "live": {
+      "live": "Live",
+      "polling": "Updating every 15 seconds",
+      "connecting": "Connecting…"
+    },
+    "milestone": {
+      "reached": "{{count}}+ reached",
+      "progress": "Progress to {{next}}",
+      "dots": "{{reached}} of {{total}} milestones reached",
+      "next": "Next: {{next}}"
+    },
+    "sharedBy": "Shared by {{name}}",
+    "sharedAnonymously": "Shared anonymously",
+    "moderatorSays": "The moderator’s reason",
+    "images": "Images",
+    "imageAlt": "Image with identifying details covered",
+    "target": "Target institution",
+    "share": {
+      "text": "{{title}} — {{count}} stand with her",
+      "note": "Sharing sends only the title and the number. It never includes who made the campaign, or any evidence."
+    },
+    "flag": {
+      "action": "Report this campaign",
+      "title": "Report this campaign",
+      "description": "A moderator will look at it. Your report does not reveal who you are.",
+      "legend": "What is the problem?",
+      "reasons": {
+        "false": {
+          "label": "It is false",
+          "hint": "What it says is not true"
+        },
+        "identifies": {
+          "label": "It identifies someone",
+          "hint": "It has a name, number or other identifying detail"
+        },
+        "harmful": {
+          "label": "It is harmful",
+          "hint": "It encourages hate, threats or abuse"
+        },
+        "spam": {
+          "label": "It is spam",
+          "hint": "An advert, or nothing to do with the topic"
+        }
+      },
+      "submit": "Send",
+      "thanks": "Thank you. A moderator will look at it."
+    },
+    "updates": {
+      "title": "Updates",
+      "role": {
+        "institution": "Institution",
+        "moderator": "Moderator",
+        "creator": "The creator",
+        "system": "GASHA"
+      }
+    },
+    "status": {
+      "draft": "Draft",
+      "pending_review": "Pending review",
+      "needs_changes": "Needs changes",
+      "rejected": "Not accepted",
+      "active": "Active",
+      "escalated": "Sent to the institution",
+      "responded": "Responded",
+      "resolved": "Resolved",
+      "closed": "Closed",
+      "withdrawn": "Withdrawn",
+      "hidden": "Hidden"
+    },
+    "gate": {
+      "verifyTitle": "Verify your phone first",
+      "verifyBody": "Voting, signing and starting a campaign need a verified phone number. It helps make sure each person counts once. Your number is never shown to anyone.",
+      "verified": "Your phone is verified",
+      "cooldownTitle": "Please wait a little",
+      "cooldownBody": "New accounts cannot vote or sign for a short time after joining. This protects against fake votes.",
+      "cooldownOver": "The wait is over. You can try now.",
+      "createTitle": "Verify your phone to start a campaign",
+      "createBody": "Starting a campaign needs a verified phone number."
+    },
+    "petition": {
+      "intro": "Requests published by organisations. You can sign each one once.",
+      "empty": {
+        "title": "No petitions",
+        "body": "Come back later."
+      },
+      "progress": "Signature progress",
+      "of": "{{count}} of {{goal}}",
+      "daysLeft": "{{count}} days left",
+      "ended": "Ended",
+      "signTitle": "Signatures",
+      "sign": "Sign",
+      "withdraw": "Withdraw my signature",
+      "closed": "This petition is closed.",
+      "once": "Each person can sign a petition once.",
+      "response": "The institution’s response"
+    },
+    "mine": {
+      "view": "Open",
+      "edit": "Edit and send again",
+      "withdraw": "Withdraw",
+      "withdrawTitle": "Withdraw this campaign?",
+      "withdrawBody": "The campaign and its votes will leave public view straight away.",
+      "drafts": "Unfinished drafts",
+      "empty": {
+        "title": "You have no campaigns",
+        "body": "You can start from a report, or from scratch."
+      },
+      "note": "Your campaign only becomes public after it has been reviewed. You can withdraw it at any time.",
+      "demoModerator": "Demo: decide as the moderator",
+      "demoApprove": "Approve",
+      "demoChanges": "Ask for changes",
+      "demoReject": "Reject"
+    },
+    "redaction": {
+      "intro": "We help make sure what is published does not identify anyone. We point out names, phone numbers, addresses and similar details. Nothing changes by itself: you decide about each one.",
+      "check": "Look for personal details",
+      "readYourself": "This tool may not find everything. Please read the text carefully yourself too.",
+      "none": "No personal details were found.",
+      "kinds": {
+        "name": "Name",
+        "phone": "Phone number",
+        "email": "Email",
+        "handle": "Account name",
+        "address": "Address",
+        "workplace": "Workplace",
+        "id": "ID number"
+      },
+      "placeholder": {
+        "name": "[name removed]",
+        "phone": "[phone number removed]",
+        "email": "[email removed]",
+        "handle": "[account name removed]",
+        "address": "[address removed]",
+        "workplace": "[workplace removed]",
+        "id": "[number removed]"
+      },
+      "proposed": "It would be replaced with: {{text}}",
+      "accept": "Replace it",
+      "edit": "Write my own",
+      "dismiss": "Keep as it is",
+      "editLabel": "Your own words",
+      "undo": "Undo",
+      "done": {
+        "accepted": "Replaced: {{text}}",
+        "edited": "Replaced with your words: {{text}}",
+        "dismissed": "Kept as it is"
+      },
+      "decideAll": "Decide on all of them"
+    },
+    "image": {
+      "title": "Cover the picture",
+      "help": "Drag over faces, names, number plates and anything that identifies someone to cover them. Only the covered copy is kept. The original is never sent.",
+      "tool": "Tool",
+      "blur": "Blur",
+      "box": "Cover in black",
+      "canvas": "The picture, to cover parts of",
+      "done": "I am done",
+      "sectionTitle": "Covered pictures",
+      "sectionHint": "Up to {{max}} pictures. Anything that identifies someone must be covered.",
+      "add": "Add a picture"
+    },
+    "wizard": {
+      "privacy": "All of this is kept encrypted on your phone. Your report stays private: only the text you have reviewed is sent.",
+      "steps": {
+        "source": {
+          "title": "Where to start",
+          "hint": "From your report, or from scratch."
+        },
+        "type": {
+          "title": "Kind of campaign",
+          "hint": "Choose what kind of campaign it is."
+        },
+        "message": {
+          "title": "Title and message",
+          "hint": "Write what people will read. Everything is reviewed before it is published."
+        },
+        "redaction": {
+          "title": "Privacy review",
+          "hint": "Remove details that could identify anyone."
+        },
+        "visibility": {
+          "title": "What is shown",
+          "hint": "Your name, pictures and the target institution."
+        },
+        "consent": {
+          "title": "Consent and send",
+          "hint": "Look at what will be published, then agree."
+        }
+      },
+      "source": {
+        "note": "When you start from a report, only its written description comes across. Names you gave, evidence and the timeline stay private.",
+        "scratch": "Start from scratch",
+        "fromReport": "Or choose one of your reports",
+        "noReports": "You have no reports yet."
+      },
+      "type": {
+        "legend": "Kind of campaign",
+        "category": "Category",
+        "individual": {
+          "label": "One person’s case",
+          "hint": "One woman tells what happened to her"
+        },
+        "pattern": {
+          "label": "An issue affecting many women",
+          "hint": "A repeated problem or pattern"
+        },
+        "platform": {
+          "label": "Platform accountability",
+          "hint": "Asks an app to change"
+        }
+      },
+      "message": {
+        "language": "Language of the text",
+        "title": "Title",
+        "body": "Message",
+        "bodyHint": "Do not write names. Say what happened and what you want to change.",
+        "suggest": "Suggest a neutral wording",
+        "suggestionLabel": "Suggestion",
+        "suggestionNote": "This is only a suggestion. It never adds facts. You can accept it, change it or ignore it.",
+        "suggestionEdit": "The suggested text",
+        "useSuggestion": "Use this",
+        "rejectSuggestion": "No thanks",
+        "errors": {
+          "title": "The title needs at least 5 characters",
+          "body": "The message needs at least 30 characters"
+        }
+      },
+      "visibility": {
+        "identity": "Who it is shown as",
+        "anonymous": "Anonymous",
+        "anonymousHint": "No one sees your name or alias",
+        "alias": "My alias: {{name}}",
+        "aliasNone": "My alias",
+        "aliasHint": "Your alias is shown next to the campaign",
+        "aliasMissing": "You have not set an alias. Choose anonymous.",
+        "images": "Include the covered pictures",
+        "imagesHint": "Only the covered copies are shown",
+        "noImages": "You have not added a covered picture",
+        "target": "Target institution or app",
+        "targetHint": "Who the campaign wants to hear it"
+      },
+      "consent": {
+        "preview": "This is what will be published",
+        "onlyThis": "Nothing else is published. Your private report and its evidence are not sent with it. ({{date}})",
+        "legend": "Confirm all three",
+        "public": "I understand this campaign will be public.",
+        "moderation": "I understand a moderator will review it before it is published.",
+        "withdraw": "I understand I can withdraw it at any time.",
+        "submit": "Send for review",
+        "kept": "You chose to keep these details: {{list}}. Anyone who reads the campaign will see them.",
+        "keptAction": "Go back to the review"
+      },
+      "sent": {
+        "title": "Sent for review",
+        "body": "A moderator will look at it. We will tell you when it is approved or if it needs changes. You can withdraw it at any time."
+      }
+    }
+  },
+  "notifications": {
+    "bell": "Notifications",
+    "bellUnread": "Notifications, {{count}} unread",
+    "types": {
+      "title": "Kinds of update",
+      "status_change": {
+        "title": "Campaign status changed",
+        "body": "The status of your campaign has changed."
+      },
+      "milestone": {
+        "title": "Milestone reached",
+        "body": "Your campaign reached a new milestone."
+      },
+      "institution_response": {
+        "title": "Institution response",
+        "body": "An institution responded to a campaign."
+      },
+      "directory_update": {
+        "title": "Support directory update",
+        "body": "The support directory was updated."
+      },
+      "tip": {
+        "title": "Safety tip",
+        "body": "There is a new safety tip."
+      },
+      "reminder": {
+        "title": "Reminder",
+        "body": "You have a reminder."
+      }
+    },
+    "status": {
+      "draft": "Your campaign is a draft.",
+      "pending_review": "Your campaign is waiting for review.",
+      "needs_changes": "The moderator asked for some changes.",
+      "rejected": "Your campaign was not accepted.",
+      "active": "Your campaign was approved and is now public.",
+      "escalated": "Your campaign was sent to the institution.",
+      "responded": "The institution responded.",
+      "resolved": "Your campaign was resolved.",
+      "closed": "Your campaign was closed.",
+      "withdrawn": "Your campaign was withdrawn.",
+      "hidden": "Your campaign is hidden for now."
+    },
+    "fallback": "Push notifications are off. Check here for updates.",
+    "openSettings": "Notification settings",
+    "unread": "{{count}} unread",
+    "markAll": "Mark all as read",
+    "empty": {
+      "title": "No notifications",
+      "body": "New things will show up here."
+    },
+    "new": "new",
+    "generic": "A notification that reaches your phone always says only “You have an update”. You see the details here, once you open the app.",
+    "push": {
+      "title": "Notifications on your phone",
+      "body": "You can find out something is new without opening the app.",
+      "ios": "On iPhone, notifications only work once the app is installed. First choose “Add to Home Screen” (Share → Add to Home Screen), then open it from there.",
+      "noKey": "This demo version cannot set up push notifications.",
+      "unsupported": "This browser or version does not support push notifications. Updates show up inside the app.",
+      "denied": "Notifications were blocked in your browser. You can allow them in the browser settings.",
+      "turnOff": "Turn off",
+      "allow": "Allow notifications",
+      "explain": "Your browser will ask for permission. What arrives is always just “You have an update”. It never says anything about your report or your campaign.",
+      "continue": "Continue"
+    },
+    "quiet": {
+      "title": "Quiet hours",
+      "enable": "Do not notify me during quiet hours",
+      "hint": "No push notifications will reach you in this time.",
+      "from": "From",
+      "to": "To"
+    },
+    "critical": "The option to receive important alerts by text message or email is coming later."
   }
 }

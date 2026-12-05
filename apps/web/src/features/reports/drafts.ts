@@ -31,7 +31,10 @@ export async function loadDraft(id: string): Promise<ReportDraft | null> {
 }
 
 export async function listDrafts(): Promise<ReportDraft[]> {
-  const ids = (await storage.keys('drafts')).filter((key) => !key.startsWith('voice:'))
+  // Voice notes and campaign drafts share this store but are not report drafts.
+  const ids = (await storage.keys('drafts')).filter(
+    (key) => !key.startsWith('voice:') && !key.startsWith('campaign:'),
+  )
   const drafts = await Promise.all(ids.map(loadDraft))
   return drafts
     .filter((draft): draft is ReportDraft => draft !== null)

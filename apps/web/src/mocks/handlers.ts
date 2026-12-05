@@ -1,8 +1,10 @@
 import { aiHandlers } from '@/features/aiCheck/mocks'
 import { authHandlers } from '@/features/auth/mocks'
+import { dimtsachinHandlers } from '@/features/dimtsachin/mocks'
 import { educationHandlers } from '@/features/education/mocks'
 import { evidenceHandlers } from '@/features/evidence/mocks'
 import { homeHandlers } from '@/features/home/mocks'
+import { notificationHandlers } from '@/features/notifications/mocks'
 import { protectionHandlers } from '@/features/protection/mocks'
 import { reportHandlers } from '@/features/reports/mocks'
 import { settingsHandlers } from '@/features/settings/mocks'
@@ -22,4 +24,6 @@ export const handlers = [
   ...supportHandlers,
   ...educationHandlers,
   ...settingsHandlers,
+  ...dimtsachinHandlers,
+  ...notificationHandlers,
 ]

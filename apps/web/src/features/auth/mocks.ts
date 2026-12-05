@@ -34,6 +34,7 @@ export const authHandlers = [
         phoneVerified: body.channel === 'phone',
         language: 'am',
         ageConfirmed: Boolean(body.ageConfirmed),
+        createdAt: new Date().toISOString(),
       }
       db.users[created.id] = created
       user = created
@@ -41,6 +42,28 @@ export const authHandlers = [
     db.sessionUserId = user.id
     saveDb(db)
     return HttpResponse.json({ accessToken: `mock.${user.id}`, user: publicUser(user), isNewUser })
+  }),
+
+  // Verifying a phone number on an account that signed up with email (FR-DIM-14).
+  http.post('*/v1/auth/phone/request', async ({ request }) => {
+    if (!userFromAuth(request)) return fail(401, 'unauthenticated')
+    const { phone } = (await request.json()) as { phone?: string }
+    if (!phone) return fail(400, 'invalid_identifier')
+    await delay(400)
+    return HttpResponse.json({ resendAfterSeconds: 30 })
+  }),
+
+  http.post('*/v1/auth/phone/verify', async ({ request }) => {
+    const user = userFromAuth(request)
+    if (!user) return fail(401, 'unauthenticated')
+    const { code } = (await request.json()) as { phone?: string; code?: string }
+    if (code !== MOCK_OTP) return fail(400, 'otp_invalid')
+    const db = loadDb()
+    const updated = { ...user, phoneVerified: true }
+    db.users[user.id] = updated
+    saveDb(db)
+    await delay(400)
+    return HttpResponse.json(publicUser(updated))
   }),
 
   http.post('*/v1/auth/refresh', async () => {

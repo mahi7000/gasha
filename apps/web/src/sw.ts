@@ -32,4 +32,22 @@ self.addEventListener('message', (event) => {
   if ((event.data as { type?: string } | null)?.type === 'SKIP_WAITING') void self.skipWaiting()
 })
 
+// Push (FR-NOTIF-01): the message body is ALWAYS the same generic line. Whatever the server sends is
+// ignored, so a lock-screen glance can never show anything about a report or a campaign.
+self.addEventListener('push', (event) => {
+  event.waitUntil(
+    self.registration.showNotification('Update', {
+      body: 'You have an update · አዲስ መረጃ አለ',
+      icon: '/pwa-192x192.png',
+      badge: '/favicon-32.png',
+      tag: 'update',
+    }),
+  )
+})
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  event.waitUntil(self.clients.openWindow('/notifications'))
+})
+
 clientsClaim()

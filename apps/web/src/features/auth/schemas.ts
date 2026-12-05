@@ -9,6 +9,8 @@ export const userSchema = z.object({
   language: z.enum(['am', 'en']),
   /** Agreed to the AI Check notice (FR-AI-12). Kept in the profile, not in a cookie. */
   aiConsent: z.boolean().default(false),
+  /** New accounts cannot vote or sign until this time (FR-DIM-14). Null when there is no cool-down. */
+  cooldownUntil: z.string().nullable().default(null),
 })
 
 export const otpRequestResponse = z.object({ resendAfterSeconds: z.number() })

@@ -7,6 +7,7 @@ export interface User {
   phoneVerified: boolean
   language: 'am' | 'en'
   aiConsent: boolean
+  cooldownUntil: string | null
 }
 
 export type SessionStatus = 'loading' | 'authenticated' | 'anonymous'
