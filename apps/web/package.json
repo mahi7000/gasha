@@ -13,7 +13,6 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "i18n:check": "node scripts/i18n-check.mjs",
-    "guides": "node scripts/guides.mjs",
     "contrast:check": "node scripts/contrast-check.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "guides": "node scripts/convert-guides.mjs"

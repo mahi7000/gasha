@@ -1617,5 +1617,8 @@
       "to": "To"
     },
     "critical": "The option to receive important alerts by text message or email is coming later."
+  },
+  "guides": {
+    "screenshotOf": "Screenshot of {{screen}}"
   }
 }
